@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitMap</title>
+  <!-- Biblioteca de ícones, fontes e estilos da página -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="../menu/drawer.css">
+</head>
+
+<body>
+  <!-- Menu Sanduíche Unificado -->
+  <div class="gaveta" id="gaveta" aria-hidden="true">
+    <div class="gaveta-fundo" id="gaveta-fundo"></div>
+    <div class="gaveta-rolagem">
+      <nav class="gaveta-folha" tabindex="-1" aria-label="Menu principal FitMap">
+        <div class="gaveta-cabecalho">
+          <div>
+            <span class="gaveta-sobretitulo">Portal Integrado CW1</span>
+            <span class="gaveta-titulo">FitMap</span>
+          </div>
+          <button type="button" id="gaveta-botao-x" class="gaveta-fechar" aria-label="Fechar menu">✕</button>
+        </div>
+
+        <div class="gaveta-secao">
+          <span class="gaveta-secao-titulo">Navegação Interna</span>
+          <ul class="gaveta-lista-navegacao">
+            <li><button type="button" onclick="filtrarPeloDrawer('todos')">Todos os Locais</button></li>
+            <li><button type="button" onclick="filtrarPeloDrawer('academia')">Academias</button></li>
+            <li><button type="button" onclick="filtrarPeloDrawer('restaurante')">Restaurantes Saudáveis</button></li>
+            <li><button type="button" onclick="filtrarPeloDrawer('fav')">Meus Favoritos</button></li>
+            <li><button type="button" onclick="buscarAreaPeloDrawer()">Buscar Nesta Área do Mapa</button></li>
+          </ul>
+        </div>
+
+        <hr class="gaveta-divisor">
+
+        <div class="gaveta-secao">
+          <span class="gaveta-secao-titulo">Projetos da Rede</span>
+          <ul class="gaveta-lista-navegacao">
+            <li><a href="../site_caua/index.html">Treinos (GymTrack)</a></li>
+            <li><a href="../calistenia/index.html">Calistenia</a></li>
+            <li><a href="../guia-fitness/index.html">Receitas (FitChef)</a></li>
+            <li><a href="../cronofit/index.html">Agenda (CronoFit)</a></li>
+            <li>
+              <a href="index.html" aria-current="page">
+                <span>Mapa (FitMap)</span>
+                <span class="gaveta-selo">Atual</span>
+              </a>
+            </li>
+            <li><a href="../alongamentos/index.html">Alongamentos (FitStretch)</a></li>
+          </ul>
+        </div>
+
+        <div class="gaveta-item-conta">
+          <a href="../login.html" class="gaveta-link-conta link-autenticacao" onclick="gerenciarConta(event)">Entrar</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Estrutura principal em grade: Topo, Lista e Mapa -->
+  <main id="conteudo">
+
+    <!-- 1) TOPO: Marca, Menu, Pesquisa e Filtros -->
+    <header class="topo">
+
+      <div class="barra">
+        <div class="barra-esquerda">
+          <button id="gaveta-abrir" class="botao-menu-sanduiche" type="button" aria-label="Abrir menu de navegação"
+            aria-expanded="false" aria-controls="gaveta">
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+          </button>
+          <div class="marca">
+            <a href="index.html">
+              <img src="assets/logo.svg" alt="Logo do FitMap">
+            </a>
+            <span>FitMap</span>
+          </div>
+        </div>
+        <button id="botao-painel" class="botao-painel" type="button" aria-label="Recolher painel lateral"
+          aria-expanded="true" title="Recolher painel" onclick="alternarPainel()">
+          <i class="ri-side-bar-line"></i>
+        </button>
+      </div>
+
+      <!-- Barra de pesquisa por cidade/endereço e filtro por nome -->
+      <div class="pesquisa">
+        <form class="barra-pesquisa" onsubmit="irParaCidade(); return false;">
+          <button id="botao-filtro" type="button" onclick="abrirFecharFiltro()" title="Filtros" aria-label="Filtros"
+            aria-expanded="false" aria-controls="painel-filtro">
+            <i class="ri-filter-3-line"></i>
+          </button>
+          <input id="cidade" type="search" placeholder="Ir para uma cidade ou endereço">
+          <button type="submit" title="Buscar" aria-label="Buscar"><i class="ri-search-line"></i></button>
+        </form>
+
+        <!-- Menu suspenso de filtro por nome ou tipo -->
+        <div id="painel-filtro" class="menu-suspenso" hidden>
+          <label for="busca">Filtrar a lista por nome ou tipo</label>
+          <input id="busca" type="search" placeholder="ex.: crossfit, vegano, nome do local" oninput="buscar()">
+        </div>
+      </div>
+
+      <p id="aviso" aria-live="polite"></p>
+
+      <!-- Botões de filtro por categoria -->
+      <div id="filtros">
+        <button class="ativo" title="Todos" type="button" onclick="escolherFiltro(this, 'todos')">Tudo</button>
+        <button type="button" title="Restaurantes" onclick="escolherFiltro(this, 'restaurante')"><i
+            class="ri-restaurant-line"></i></button>
+        <button type="button" title="Academias" onclick="escolherFiltro(this, 'academia')"><i
+            class="fa-solid fa-dumbbell"></i></button>
+        <button type="button" title="Favoritos" onclick="escolherFiltro(this, 'fav')"><i
+            class="ri-heart-fill"></i></button>
+      </div>
+
+      <p id="contagem">Carregando o mapa...</p>
+    </header>
+
+    <!-- 2) LISTA DE LOCAIS (preenchida pelo JavaScript) -->
+    <section id="lista"></section>
+
+    <!-- 3) MAPA -->
+    <div id="mapa-caixa">
+      <div id="map"></div>
+      <p id="mapa-status">Carregando o mapa...</p>
+      <button id="botao-area" type="button" onclick="buscarNestaArea()" hidden>
+        <i class="ri-refresh-line"></i> Buscar nesta área
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Banner de propaganda flutuante padronizado (Max Titanium) -->
+  <iframe id="iframe-propaganda" class="iframe-propaganda-padrao" src="../propaganda/Propaganda_JQuery.html" title="Propaganda Max Titanium"></iframe>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>© 2026 FitMap · Projeto CW1</p>
+
+    <nav>
+      <a href="../guia-fitness/index.html">Receitas</a>
+      <a href="../cronofit/index.html">Agenda</a>
+      <a href="index.html" aria-current="page">Mapa</a>
+      <a href="../site_caua/index.html">Treinos</a>
+      <a href="../calistenia/index.html">Calistenia</a>
+      <a href="../alongamentos/index.html">Alongamentos</a>
+      <a id="link-conta" class="link-autenticacao" href="../login.html" onclick="gerenciarConta(event)">Entrar</a>
+    </nav>
+
+    <p class="creditos">Eduardo Araujo Amaro · 2º P</p>
+  </footer>
+
+  <!-- Biblioteca externa do mapa -->
+  <script src="https://cdn.jsdelivr.net/gh/Eduardoamaro04/fitmap-maps@main/fitmap-maps.js"></script>
+
+  <!-- Script do menu unificado e da interface do site -->
+  <script src="../menu/drawer.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>

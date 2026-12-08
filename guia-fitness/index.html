@@ -1,0 +1,1178 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- Meta charset UTF-8 para suporte a caracteres latinos e responsividade -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FitChef — Cozinha prática para quem treina. Receitas reais de pré-treino, pós-treino e lanches com macros calculados na grama."
+    />
+    <title>FitChef | Cozinha de Performance & Receitas Fitness</title>
+
+    <!-- Tag link para ícone da aba (favicon em SVG) -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Link para fonte externa (Google Fonts: Manrope e fallback geométrico para Futurama) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,700;0,800;1,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- CSS Externo -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="../menu/drawer.css" />
+  </head>
+  <body>
+    <!-- Menu Sanduíche Unificado -->
+    <div class="gaveta" id="gaveta" aria-hidden="true">
+      <div class="gaveta-fundo" id="gaveta-fundo"></div>
+      <div class="gaveta-rolagem">
+        <nav
+          class="gaveta-folha"
+          tabindex="-1"
+          aria-label="Menu principal FitChef"
+        >
+          <div class="gaveta-cabecalho">
+            <div>
+              <span class="gaveta-sobretitulo">Portal Integrado CW1</span>
+              <span class="gaveta-titulo">FitChef</span>
+            </div>
+            <button
+              type="button"
+              id="gaveta-botao-x"
+              class="gaveta-fechar"
+              aria-label="Fechar menu"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="gaveta-secao">
+            <span class="gaveta-secao-titulo">Navegação Interna</span>
+            <ul class="gaveta-lista-navegacao">
+              <li><a href="#topo">Início</a></li>
+              <li>
+                <a href="#receitas" data-filter="all" class="gatilho-filtro"
+                  >Todas as Receitas</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#pre-treino"
+                  data-filter="Pré-treino"
+                  class="gatilho-filtro"
+                  >Pré-treino • Energia</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#pos-treino"
+                  data-filter="Pós-treino"
+                  class="gatilho-filtro"
+                  >Pós-treino • Recuperação</a
+                >
+              </li>
+              <li>
+                <a href="#lanches" data-filter="Snack" class="gatilho-filtro"
+                  >Lanches &amp; Snacks</a
+                >
+              </li>
+              <li><a href="#tabela-nutricional">Tabela Nutricional</a></li>
+              <li><a href="#video-aula">Vídeo Aula (Shorts)</a></li>
+              <li><a href="#criar-receita">Enviar Receita</a></li>
+              <li>
+                <a
+                  href="calculadora-macros.html"
+                  data-page="calculadora"
+                  class="link-pagina"
+                  data-drawer-close
+                  >Calculadora de Macros</a
+                >
+              </li>
+              <li>
+                <a
+                  href="suplementacao.html"
+                  data-page="suplementos"
+                  class="link-pagina"
+                  data-drawer-close
+                  >Guia de Suplementos</a
+                >
+              </li>
+              <li>
+                <a
+                  href="planos.html"
+                  data-page="planos"
+                  class="link-pagina"
+                  data-drawer-close
+                  >Sugestões de Cardápio</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <hr class="gaveta-divisor" />
+
+          <div class="gaveta-secao">
+            <span class="gaveta-secao-titulo">Projetos da Rede</span>
+            <ul class="gaveta-lista-navegacao">
+              <li><a href="../site_caua/index.html">Treinos (GymTrack)</a></li>
+              <li><a href="../calistenia/index.html">Calistenia</a></li>
+              <li>
+                <a href="index.html" aria-current="page">
+                  <span>Receitas (FitChef)</span>
+                  <span class="gaveta-selo">Atual</span>
+                </a>
+              </li>
+              <li><a href="../cronofit/index.html">Agenda (CronoFit)</a></li>
+              <li><a href="../fitmap-site/index.html">Mapa (FitMap)</a></li>
+              <li><a href="../alongamentos/index.html">Alongamentos (FitStretch)</a></li>
+            </ul>
+          </div>
+
+          <div class="gaveta-item-conta">
+            <a href="../login.html" class="gaveta-link-conta link-autenticacao"
+              >Entrar</a
+            >
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Contêiner principal centralizado com bordas verticais no computador -->
+    <div id="envoltorio-site" class="conteiner-pagina">
+      <!-- Cabeçalho Semântico -->
+      <header id="topo" class="cabecalho-principal">
+        <div class="cabecalho-esquerda">
+          <!-- Botão Menu Sanduíche Unificado -->
+          <button
+            id="gaveta-abrir"
+            class="botao-menu-sanduiche"
+            type="button"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="gaveta"
+          >
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+          </button>
+
+          <a href="#topo" class="area-marca link-interno">
+            <!-- Logotipo em arquivo SVG externo -->
+            <img
+              src="assets/logo.svg"
+              class="logo-marca"
+              width="40"
+              height="40"
+              alt="Emblema FitChef"
+            />
+            <div class="titulos-marca">
+              <h1>FitChef</h1>
+              <h6>Cozinha de Performance</h6>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <!-- Layout Principal Semântico -->
+      <div class="grade-conteudo">
+        <main class="conteudo-principal">
+          <!-- Seção Introdutória com hierarquia de títulos (h1-h6) e parágrafos mistos -->
+
+          <!-- Seção de Receitas Classificadas (CSS Grid + filtro) -->
+          <section id="receitas" class="secao-receitas">
+            <div class="cabecalho-secao">
+              <div class="linha-titulo-secao">
+                <div>
+                  <h6>Repertório da Semana</h6>
+                  <h2>Caderno de Receitas</h2>
+                </div>
+                <span id="selo-contagem-receitas" class="pilula-contagem"
+                  >6 pratos no cardápio</span
+                >
+              </div>
+              <p class="texto-esquerda">
+                Filtre pelo momento do seu treino ou abra a
+                <strong>ficha de preparo</strong> de cada prato para ver a lista
+                de bancada:
+              </p>
+
+              <!-- Filtros rápidos -->
+              <div
+                class="barra-filtros"
+                role="toolbar"
+                aria-label="Filtros de Receitas"
+              >
+                <button
+                  type="button"
+                  class="chip-filtro ativo"
+                  data-filter="all"
+                >
+                  Todas (6)
+                </button>
+                <button
+                  type="button"
+                  class="chip-filtro"
+                  data-filter="Pré-treino"
+                >
+                  Pré-treino
+                </button>
+                <button
+                  type="button"
+                  class="chip-filtro"
+                  data-filter="Pós-treino"
+                >
+                  Pós-treino
+                </button>
+                <button type="button" class="chip-filtro" data-filter="Snack">
+                  Lanches &amp; Snacks
+                </button>
+                <button
+                  type="button"
+                  class="chip-filtro"
+                  data-filter="Hipercalórico"
+                >
+                  Hipercalórico
+                </button>
+                <button
+                  type="button"
+                  class="chip-filtro"
+                  data-filter="Hipocalórico"
+                >
+                  Hipocalórico
+                </button>
+              </div>
+            </div>
+
+            <div id="categorias" class="grade-receitas">
+              <!-- Cartão 1: Pré-treino / Hipercalórico -->
+              <article
+                id="pre-treino"
+                class="cartao-receita"
+                data-category="Pré-treino"
+                data-class="Hipercalórico"
+              >
+                <div class="cartao-topo">
+                  <div class="cartao-midia">
+                    <img
+                      src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=700&q=80"
+                      alt="Panqueca dourada de aveia com rodelas de banana e pasta de amendoim"
+                      loading="lazy"
+                    />
+                    <div class="selos">
+                      <span class="selo selo-categoria">Pré-treino</span>
+                      <span class="selo classe-hiper">Hipercalórico</span>
+                    </div>
+                    <span class="pilula-tempo-preparo">10 min</span>
+                  </div>
+
+                  <div class="cartao-conteudo">
+                    <h3>Panqueca Dourada de Aveia e Banana</h3>
+                    <h4>580 kcal • 34g Proteína • 62g Carbo</h4>
+                    <p class="texto-esquerda">
+                      Massa fofinha de frigideira com banana bem madura e
+                      canela. Fica pronta enquanto o café passa e garante
+                      energia firme <strong>60 a 90 min antes</strong> do treino
+                      pesado.
+                    </p>
+
+                    <!-- Detalhamento Minimalista Expansível -->
+                    <details class="detalhes-receita">
+                      <summary class="detalhes-resumo">
+                        <span>Abrir ficha de preparo e pesos</span>
+                        <span class="icone-seta">▾</span>
+                      </summary>
+                      <div class="detalhes-corpo">
+                        <h5>Na bancada (1 prato grande):</h5>
+                        <ul class="lista-ingredientes">
+                          <li>60g de aveia em flocos finos</li>
+                          <li>2 ovos inteiros caipiras + 2 claras</li>
+                          <li>1 banana-nanica bem madura (cerca de 90g)</li>
+                          <li>25g de pasta de amendoim torrado sem açúcar</li>
+                          <li>1 colher (chá) rasa de canela em pó</li>
+                        </ul>
+                        <h5>Passo a passo no fogão:</h5>
+                        <ol class="lista-ingredientes">
+                          <li>
+                            Amasse a banana com o garfo até virar um purê
+                            rústico e bata com os ovos e as claras por 30
+                            segundos.
+                          </li>
+                          <li>
+                            Junte a aveia e a canela, misturando até a massa
+                            encorpar.
+                          </li>
+                          <li>
+                            Despeje em frigideira antiaderente no fogo mínimo e
+                            tampe por 3 minutos até firmar e dourar por baixo.
+                          </li>
+                          <li>
+                            Vire com espátula, doure por mais 1 minuto e sirva
+                            com a pasta de amendoim derretendo no topo.
+                          </li>
+                        </ol>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+
+                <!-- Botão Favoritar simulado usando uma <div> com bordas arredondadas e cor de fundo -->
+                <div
+                  class="botao-favorito"
+                  role="button"
+                  tabindex="0"
+                  data-recipe="Panqueca Dourada de Aveia"
+                  aria-pressed="false"
+                >
+                  ☆ Salvar no Caderno
+                </div>
+              </article>
+
+              <!-- Cartão 2: Pós-treino / Hipocalórico -->
+              <article
+                id="pos-treino"
+                class="cartao-receita"
+                data-category="Pós-treino"
+                data-class="Hipocalórico"
+              >
+                <div class="cartao-topo">
+                  <div class="cartao-midia">
+                    <img
+                      src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80"
+                      alt="Bowl colorido de frango grelhado com quinoa, brócolis e tomates"
+                      loading="lazy"
+                    />
+                    <div class="selos">
+                      <span class="selo selo-categoria">Pós-treino</span>
+                      <span class="selo classe-hipo">Hipocalórico</span>
+                    </div>
+                    <span class="pilula-tempo-preparo">18 min</span>
+                  </div>
+
+                  <div class="cartao-conteudo">
+                    <h3>Bowl de Frango Grelhado na Cúrcuma &amp; Quinoa</h3>
+                    <h4>365 kcal • 46g Proteína • 28g Carbo</h4>
+                    <p class="texto-esquerda">
+                      Frango suculento selado em fogo alto com crosta dourada de
+                      cúrcuma e limão. Prato leve,
+                      <em>rico em proteínas e fibras</em> para recuperar sem
+                      estourar as calorias do dia.
+                    </p>
+
+                    <details class="detalhes-receita">
+                      <summary class="detalhes-resumo">
+                        <span>Abrir ficha de preparo e pesos</span>
+                        <span class="icone-seta">▾</span>
+                      </summary>
+                      <div class="detalhes-corpo">
+                        <h5>Na bancada (1 bowl de 350g):</h5>
+                        <ul class="lista-ingredientes">
+                          <li>
+                            150g de filé de peito de frango cortado em cubos
+                            médios
+                          </li>
+                          <li>80g de quinoa mista já cozida e soltinha</li>
+                          <li>90g de floretes de brócolis frescos</li>
+                          <li>50g de tomates-cereja doces cortados ao meio</li>
+                          <li>
+                            1 fio (5ml) de azeite extravirgem, meio limão-taiti
+                            e cúrcuma
+                          </li>
+                        </ul>
+                        <h5>Passo a passo no fogão:</h5>
+                        <ol class="lista-ingredientes">
+                          <li>
+                            Marine os cubos de frango com suco de limão,
+                            cúrcuma, sal marinho e pimenta-do-reino moída na
+                            hora por 5 minutos.
+                          </li>
+                          <li>
+                            Aqueça bem a grelha e sele o frango por 4 minutos de
+                            cada lado sem ficar mexendo, mantendo o interior
+                            úmido.
+                          </li>
+                          <li>
+                            Cozinhe o brócolis no vapor por exatos 4 minutos
+                            para ficar verde-vivo e crocante ("al dente").
+                          </li>
+                          <li>
+                            Monte o bowl com a base de quinoa, o frango dourado,
+                            os vegetais e finalize com o azeite cru.
+                          </li>
+                        </ol>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+
+                <div
+                  class="botao-favorito"
+                  role="button"
+                  tabindex="0"
+                  data-recipe="Bowl de Frango com Quinoa"
+                  aria-pressed="false"
+                >
+                  ☆ Salvar no Caderno
+                </div>
+              </article>
+
+              <!-- Cartão 3: Lanche / Hipocalórico -->
+              <article
+                id="lanches"
+                class="cartao-receita"
+                data-category="Snack"
+                data-class="Hipocalórico"
+              >
+                <div class="cartao-topo">
+                  <div class="cartao-midia">
+                    <img
+                      src="https://images.unsplash.com/photo-1541783245831-57d6fb0926d3?auto=format&fit=crop&w=700&q=80"
+                      alt="Taça cremosa de mousse escuro de cacau 100% e sementes de chia"
+                      loading="lazy"
+                    />
+                    <div class="selos">
+                      <span class="selo selo-categoria">Snack</span>
+                      <span class="selo classe-hipo">Hipocalórico</span>
+                    </div>
+                    <span class="pilula-tempo-preparo">5 min</span>
+                  </div>
+
+                  <div class="cartao-conteudo">
+                    <h3>Mousse Gelado de Cacau Intenso &amp; Chia</h3>
+                    <h4>240 kcal • 31g Proteína • 12g Carbo</h4>
+                    <p class="texto-direita">
+                      Textura de confeitaria com <em>zero açúcar refinado</em>:
+                      mata a vontade de doce à noite e mantém a saciedade até a
+                      manhã seguinte.
+                    </p>
+
+                    <details class="detalhes-receita">
+                      <summary class="detalhes-resumo">
+                        <span>Abrir ficha de preparo e pesos</span>
+                        <span class="icone-seta">▾</span>
+                      </summary>
+                      <div class="detalhes-corpo">
+                        <h5>Na bancada (1 taça de 220g):</h5>
+                        <ul class="lista-ingredientes">
+                          <li>
+                            170g de iogurte grego natural bem gelado (sem
+                            açúcar)
+                          </li>
+                          <li>
+                            30g (1 medidor) de Whey Protein sabor chocolate
+                          </li>
+                          <li>12g de sementes de chia preta</li>
+                          <li>8g de cacau alcalino 100% passado na peneira</li>
+                          <li>3 gotas de extrato natural de baunilha</li>
+                        </ul>
+                        <h5>Passo a passo na tigela:</h5>
+                        <ol class="lista-ingredientes">
+                          <li>
+                            Solte o iogurte grego com um garfo ou pequeno fouet
+                            junto com as gotas de baunilha até ficar aveludado.
+                          </li>
+                          <li>
+                            Incorpore o Whey e o cacau peneirado aos poucos para
+                            criar um creme escuro e brilhante sem grumos.
+                          </li>
+                          <li>
+                            Misture a chia e deixe descansar na geladeira por 20
+                            minutos para firmar em ponto de colher.
+                          </li>
+                        </ol>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+
+                <div
+                  class="botao-favorito"
+                  role="button"
+                  tabindex="0"
+                  data-recipe="Mousse Gelado de Cacau"
+                  aria-pressed="false"
+                >
+                  ☆ Salvar no Caderno
+                </div>
+              </article>
+
+              <!-- Cartão 4: Pós-treino / Hipercalórico -->
+              <article
+                class="cartao-receita"
+                data-category="Pós-treino"
+                data-class="Hipercalórico"
+              >
+                <div class="cartao-topo">
+                  <div class="cartao-midia">
+                    <img
+                      src="https://images.unsplash.com/photo-1574894709920-11b28e7367e3?auto=format&fit=crop&w=700&q=80"
+                      alt="Escondidinho gratinado no forno em refratário individual"
+                      loading="lazy"
+                    />
+                    <div class="selos">
+                      <span class="selo selo-categoria">Pós-treino</span>
+                      <span class="selo classe-hiper">Hipercalórico</span>
+                    </div>
+                    <span class="pilula-tempo-preparo">25 min</span>
+                  </div>
+
+                  <div class="cartao-conteudo">
+                    <h3>Escondidinho Rústico de Batata-Doce &amp; Patinho</h3>
+                    <h4>595 kcal • 48g Proteína • 64g Carbo</h4>
+                    <p class="texto-esquerda">
+                      Comida de conforto versão atleta: carne bem temperada na
+                      páprica defumada sob purê cremoso gratinado. Excelente
+                      para <strong>congelar em marmitas</strong>.
+                    </p>
+
+                    <details class="detalhes-receita">
+                      <summary class="detalhes-resumo">
+                        <span>Abrir ficha de preparo e pesos</span>
+                        <span class="icone-seta">▾</span>
+                      </summary>
+                      <div class="detalhes-corpo">
+                        <h5>Na bancada (1 refratário individual):</h5>
+                        <ul class="lista-ingredientes">
+                          <li>160g de patinho bovino magro moído duas vezes</li>
+                          <li>180g de batata-doce cozida ainda quente</li>
+                          <li>30g de muçarela ralada grossa para gratinar</li>
+                          <li>
+                            40g de cebola roxa picada, alho amassado e páprica
+                            defumada
+                          </li>
+                          <li>Salsinha e cebolinha fresca picada na faca</li>
+                        </ul>
+                        <h5>Passo a passo no fogão:</h5>
+                        <ol class="lista-ingredientes">
+                          <li>
+                            Doure o alho e a cebola, junte o patinho e refogue
+                            com a páprica defumada até ficar soltinho e úmido.
+                          </li>
+                          <li>
+                            Amasse a batata-doce quente com garfo, uma pitada de
+                            sal e noz-moscada ralada na hora.
+                          </li>
+                          <li>
+                            Monte o refratário com a carne na base, cubra com o
+                            purê, espalhe o queijo e gratine por 8 minutos a
+                            200°C.
+                          </li>
+                        </ol>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+
+                <div
+                  class="botao-favorito"
+                  role="button"
+                  tabindex="0"
+                  data-recipe="Escondidinho de Batata-Doce"
+                  aria-pressed="false"
+                >
+                  ☆ Salvar no Caderno
+                </div>
+              </article>
+
+              <!-- Cartão 5: Pré-treino / Hipocalórico -->
+              <article
+                class="cartao-receita"
+                data-category="Pré-treino"
+                data-class="Hipocalórico"
+              >
+                <div class="cartao-topo">
+                  <div class="cartao-midia">
+                    <img
+                      src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=80"
+                      alt="Crepioca dourada dobrada ao meio com recheio de ricota e espinafre"
+                      loading="lazy"
+                    />
+                    <div class="selos">
+                      <span class="selo selo-categoria">Pré-treino</span>
+                      <span class="selo classe-hipo">Hipocalórico</span>
+                    </div>
+                    <span class="pilula-tempo-preparo">8 min</span>
+                  </div>
+
+                  <div class="cartao-conteudo">
+                    <h3>Crepioca Tostada de Ricota &amp; Espinafre</h3>
+                    <h4>290 kcal • 24g Proteína • 26g Carbo</h4>
+                    <p class="texto-esquerda">
+                      Casquinha crocante por fora e recheio cremoso por dentro.
+                      Digestão leve e rápida para quem
+                      <em>treina cedo pela manhã</em> e não gosta de estômago
+                      pesado.
+                    </p>
+
+                    <details class="detalhes-receita">
+                      <summary class="detalhes-resumo">
+                        <span>Abrir ficha de preparo e pesos</span>
+                        <span class="icone-seta">▾</span>
+                      </summary>
+                      <div class="detalhes-corpo">
+                        <h5>Na bancada (1 crepioca média):</h5>
+                        <ul class="lista-ingredientes">
+                          <li>25g de goma de tapioca peneirada</li>
+                          <li>1 ovo inteiro + 2 claras</li>
+                          <li>50g de creme de ricota leve</li>
+                          <li>
+                            1 punhado (40g) de folhas de espinafre frescas
+                          </li>
+                          <li>
+                            Orégano seco, sal e uma pitada de pimenta-caiena
+                          </li>
+                        </ul>
+                        <h5>Passo a passo no fogão:</h5>
+                        <ol class="lista-ingredientes">
+                          <li>
+                            Bata o ovo, as claras, a tapioca e o sal com um
+                            garfo até formar uma mistura lisa.
+                          </li>
+                          <li>
+                            Despeje na frigideira quente e aguarde cerca de 2
+                            minutos até as bordas começarem a levantar.
+                          </li>
+                          <li>
+                            Recheie metade do disco com a ricota e as folhas de
+                            espinafre, dobre em meia-lua e deixe tostar 1 minuto
+                            de cada lado.
+                          </li>
+                        </ol>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+
+                <div
+                  class="botao-favorito"
+                  role="button"
+                  tabindex="0"
+                  data-recipe="Crepioca de Ricota e Espinafre"
+                  aria-pressed="false"
+                >
+                  ☆ Salvar no Caderno
+                </div>
+              </article>
+
+              <!-- Cartão 6: Lanche / Hipercalórico -->
+              <article
+                class="cartao-receita"
+                data-category="Snack"
+                data-class="Hipercalórico"
+              >
+                <div class="cartao-topo">
+                  <div class="cartao-midia">
+                    <img
+                      src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=700&q=80"
+                      alt="Smoothie espesso de açaí roxo com banana e castanhas picadas"
+                      loading="lazy"
+                    />
+                    <div class="selos">
+                      <span class="selo selo-categoria">Snack</span>
+                      <span class="selo classe-hiper">Hipercalórico</span>
+                    </div>
+                    <span class="pilula-tempo-preparo">4 min</span>
+                  </div>
+
+                  <div class="cartao-conteudo">
+                    <h3>Smoothie Cremoso de Açaí Puro &amp; Castanhas</h3>
+                    <h4>640 kcal • 42g Proteína • 78g Carbo</h4>
+                    <p class="texto-esquerda">
+                      Para quem tem rotina corrida e dificuldade de bater as
+                      calorias do dia comendo prato sólido:
+                      <strong>energia limpa</strong> sem xarope artificial.
+                    </p>
+
+                    <details class="detalhes-receita">
+                      <summary class="detalhes-resumo">
+                        <span>Abrir ficha de preparo e pesos</span>
+                        <span class="icone-seta">▾</span>
+                      </summary>
+                      <div class="detalhes-corpo">
+                        <h5>Na bancada (1 copo alto de 450ml):</h5>
+                        <ul class="lista-ingredientes">
+                          <li>
+                            100g de polpa de açaí 100% puro (sem xarope de
+                            guaraná)
+                          </li>
+                          <li>
+                            200ml de leite desnatado ou bebida vegetal de
+                            amêndoas
+                          </li>
+                          <li>35g de Whey Protein sabor baunilha</li>
+                          <li>
+                            30g de aveia em flocos + 20g de castanha-de-caju
+                            torrada
+                          </li>
+                          <li>1 banana-prata madura congelada em rodelas</li>
+                        </ul>
+                        <h5>Passo a passo no liquidificador:</h5>
+                        <ol class="lista-ingredientes">
+                          <li>
+                            Coloque primeiro o leite e o Whey no copo do
+                            liquidificador e dê uma pulsada rápida para
+                            dissolver.
+                          </li>
+                          <li>
+                            Junte a polpa de açaí quebrada, a banana congelada,
+                            a aveia e metade das castanhas.
+                          </li>
+                          <li>
+                            Bata em velocidade máxima por 45 segundos até ficar
+                            bem espesso e finalize com o restante das castanhas
+                            picadas na faca.
+                          </li>
+                        </ol>
+                      </div>
+                    </details>
+                  </div>
+                </div>
+
+                <div
+                  class="botao-favorito"
+                  role="button"
+                  tabindex="0"
+                  data-recipe="Smoothie de Açaí e Castanhas"
+                  aria-pressed="false"
+                >
+                  ☆ Salvar no Caderno
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Seção de Tabela Nutricional Completa -->
+          <section id="tabela-nutricional" class="secao-nutricao">
+            <div class="cabecalho-secao-compacto">
+              <h6>Balanço de Macronutrientes</h6>
+              <h2>Ficha Técnica Comparativa</h2>
+              <p class="texto-esquerda">
+                Valores calculados por porção individual pronta, considerando
+                ingredientes pesados crus na balança de cozinha.
+              </p>
+            </div>
+
+            <div class="tabela-responsiva">
+              <table class="tabela-nutricao">
+                <thead>
+                  <tr>
+                    <th>Prato do Cardápio</th>
+                    <th>Momento</th>
+                    <th>Perfil</th>
+                    <th>Energia</th>
+                    <th>Proteínas</th>
+                    <th>Carboidratos</th>
+                    <th>Gorduras</th>
+                    <th>Fibras</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Panqueca Dourada de Aveia</strong></td>
+                    <td>Pré-treino</td>
+                    <td>
+                      <span class="etiqueta-tabela tag-hiper"
+                        >Hipercalórico</span
+                      >
+                    </td>
+                    <td>580 kcal</td>
+                    <td class="destaque-macros">34g</td>
+                    <td>62g</td>
+                    <td>21g</td>
+                    <td>9.4g</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Bowl de Frango com Quinoa</strong></td>
+                    <td>Pós-treino</td>
+                    <td>
+                      <span class="etiqueta-tabela tag-hipo">Hipocalórico</span>
+                    </td>
+                    <td>365 kcal</td>
+                    <td class="destaque-macros">46g</td>
+                    <td>28g</td>
+                    <td>7.5g</td>
+                    <td>6.2g</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Mousse Gelado de Cacau e Chia</strong></td>
+                    <td>Snack</td>
+                    <td>
+                      <span class="etiqueta-tabela tag-hipo">Hipocalórico</span>
+                    </td>
+                    <td>240 kcal</td>
+                    <td class="destaque-macros">31g</td>
+                    <td>12g</td>
+                    <td>6.8g</td>
+                    <td>7.8g</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Escondidinho de Batata-Doce</strong></td>
+                    <td>Pós-treino</td>
+                    <td>
+                      <span class="etiqueta-tabela tag-hiper"
+                        >Hipercalórico</span
+                      >
+                    </td>
+                    <td>595 kcal</td>
+                    <td class="destaque-macros">48g</td>
+                    <td>64g</td>
+                    <td>14.2g</td>
+                    <td>7.1g</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Crepioca de Ricota e Espinafre</strong></td>
+                    <td>Pré-treino</td>
+                    <td>
+                      <span class="etiqueta-tabela tag-hipo">Hipocalórico</span>
+                    </td>
+                    <td>290 kcal</td>
+                    <td class="destaque-macros">24g</td>
+                    <td>26g</td>
+                    <td>9.0g</td>
+                    <td>3.5g</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Smoothie de Açaí e Castanhas</strong></td>
+                    <td>Snack</td>
+                    <td>
+                      <span class="etiqueta-tabela tag-hiper"
+                        >Hipercalórico</span
+                      >
+                    </td>
+                    <td>640 kcal</td>
+                    <td class="destaque-macros">42g</td>
+                    <td>78g</td>
+                    <td>18g</td>
+                    <td>8.5g</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Seção de Vídeo Incorporado do YouTube (Adaptado para YouTube Shorts 9:16) -->
+          <section id="video-aula" class="secao-video">
+            <div class="layout-video-shorts">
+              <div class="cabecalho-video">
+                <span class="pilula-shorts">▶ YouTube Shorts</span>
+                <h2>Cardápio das Marmitas da Semana</h2>
+                <p class="texto-esquerda">
+                  Confira em menos de 1 minuto como montar e variar o cardápio
+                  completo da semana — combinando proteínas suculentas,
+                  tubérculos na airfryer e legumes no vapor sem cair na
+                  monotonia.
+                </p>
+
+                <ul class="destaques-video">
+                  <li>
+                    <strong>Variedade inteligente:</strong> uma mesma base de
+                    temperos naturais para preparar frango, carne magra e
+                    acompanhamentos.
+                  </li>
+                  <li>
+                    <strong>Textura de comida fresca:</strong> ponto certo dos
+                    legumes para não soltarem água ao aquecer.
+                  </li>
+                  <li>
+                    <strong>Praticidade real:</strong> porções já pesadas e
+                    prontas para levar na bolsa térmica.
+                  </li>
+                </ul>
+
+                <a
+                  href="https://youtube.com/shorts/ZCEcszVzyw4?si=nRrdpAoktNLLobw6"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-externo botao-video-externo"
+                >
+                  <span>Abrir direto no YouTube Shorts</span>
+                  <span class="icone-externo">↗</span>
+                </a>
+              </div>
+
+              <div class="palco-video-shorts">
+                <div
+                  class="envoltorio-video envoltorio-shorts"
+                  id="caixa-player-shorts"
+                >
+                  <!-- Capa/Banner interativo oficial do vídeo que inicia a reprodução ao clicar -->
+                  <button
+                    type="button"
+                    id="gatilho-reproduzir-yt"
+                    class="capa-yt"
+                    aria-label="Reproduzir vídeo Cardápio das Marmitas da Semana"
+                  >
+                    <img
+                      src="https://i.ytimg.com/vi/ZCEcszVzyw4/hqdefault.jpg"
+                      alt="Banner do vídeo Cardápio das Marmitas da Semana"
+                    />
+                    <span class="degrade-capa-yt" aria-hidden="true"></span>
+                    <span class="botao-reproduzir-yt" aria-hidden="true">
+                      <svg
+                        width="28"
+                        height="28"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                      >
+                        <path d="M8 5v14l11-7z" />
+                      </svg>
+                    </span>
+                    <span class="legenda-capa-yt"
+                      >Toque para assistir o Short</span
+                    >
+                  </button>
+
+                  <!-- 1 vídeo incorporado do YouTube Shorts (iframe) -->
+                  <iframe
+                    id="iframe-yt-shorts"
+                    src="https://www.youtube.com/embed/ZCEcszVzyw4?enablejsapi=1&rel=0&playsinline=1"
+                    title="Cardápio das Marmitas da Semana — YouTube Shorts"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    allow="
+                      accelerometer;
+                      autoplay;
+                      clipboard-write;
+                      encrypted-media;
+                      gyroscope;
+                      picture-in-picture;
+                      web-share;
+                    "
+                    allowfullscreen
+                  >
+                  </iframe>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Seção de Formulário ("Criar sua Receita") -->
+          <section id="criar-receita" class="bloco-formulario">
+            <div class="cabecalho-secao-compacto">
+              <h6>Caderno Aberto da Comunidade</h6>
+              <h2>Envie a sua receita para o cardápio</h2>
+              <p class="texto-esquerda">
+                Tem um preparo prático que salva sua dieta? Preencha a ficha
+                abaixo e adicione sua receita!
+              </p>
+            </div>
+
+            <form
+              id="formulario-receita"
+              name="recipeForm"
+              method="POST"
+              action="#criar-receita"
+              novalidate
+            >
+              <div class="grade-formulario">
+                <div class="grupo-do-campo">
+                  <label for="autor-nome">Seu Nome *</label>
+                  <input
+                    type="text"
+                    id="autor-nome"
+                    name="autorNome"
+                    placeholder="Ex: Rafael Mendes"
+                    required
+                  />
+                </div>
+
+                <div class="grupo-do-campo">
+                  <label for="receita-titulo">Nome do Prato *</label>
+                  <input
+                    type="text"
+                    id="receita-titulo"
+                    name="receitaTitulo"
+                    placeholder="Ex: Toast de Abacate com Ovo Pochê"
+                    required
+                  />
+                </div>
+
+                <div class="grupo-do-campo">
+                  <label for="receita-momento"
+                    >Melhor Momento de Consumo *</label
+                  >
+                  <select id="receita-momento" name="receitaMomento" required>
+                    <option value="">Escolha quando comer...</option>
+                    <option value="Pré-treino">Pré-treino</option>
+                    <option value="Pós-treino">Pós-treino</option>
+                    <option value="Snack">Snack / Lanche</option>
+                  </select>
+                </div>
+
+                <div class="grupo-do-campo">
+                  <label for="receita-classe">Perfil Calórico *</label>
+                  <select id="receita-classe" name="receitaClasse" required>
+                    <option value="">Escolha o objetivo...</option>
+                    <option value="Hipercalórico">
+                      Hipercalórico (Ganho de Massa)
+                    </option>
+                    <option value="Hipocalórico">
+                      Hipocalórico (Definição)
+                    </option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grupo-do-campo largura-total">
+                <label for="receita-ingredientes"
+                  >Ingredientes (em gramas ou medidas caseiras) e Modo de
+                  Preparo *</label
+                >
+                <textarea
+                  id="receita-ingredientes"
+                  name="receitaIngredientes"
+                  rows="4"
+                  placeholder="Coloque um item ou passo por linha. Ex:&#10;150g de tilápia fresca&#10;Tempere com limão e grelhe por 3 min de cada lado..."
+                  required
+                ></textarea>
+              </div>
+
+              <div
+                id="retorno-formulario"
+                class="retorno-formulario"
+                role="status"
+                aria-live="polite"
+              ></div>
+
+              <div class="acoes-do-formulario">
+                <button type="reset" class="botao-secundario">
+                  Limpar Ficha
+                </button>
+                <button type="submit" class="botao-primario">
+                  Publicar no Cardápio
+                </button>
+              </div>
+            </form>
+          </section>
+        </main>
+
+        <!-- Barra Lateral Semântica (aside) com Resumo de Favoritos e Iframes de Anúncios Reais -->
+        <aside class="barra-lateral" aria-label="Caderno Pessoal e Parceiros">
+          <div class="painel-informativo caixa-favoritos">
+            <div class="linha-sobretitulo-painel">
+              <h6>Seleção Pessoal</h6>
+              <span id="contagem-favoritos" class="contador-favoritos"
+                >0 salvas</span
+              >
+            </div>
+            <h3>Meu Caderno de Receitas</h3>
+            <p class="texto-esquerda">
+              Separe aqui os pratos que você vai cozinhar nesta semana:
+            </p>
+            <ul id="lista-favoritos" class="lista-resumo-favoritos">
+              <li class="favoritos-vazio">
+                Você ainda não salvou nenhuma receita. Clique em "Salvar no
+                Caderno" nos pratos ao lado.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Painel Utilitário Rápido -->
+          <div class="painel-informativo caixa-dica">
+            <h6>Ferramentas de Bolso</h6>
+            <h4>Consultas Rápidas</h4>
+            <p class="texto-esquerda">
+              Calcule sua meta diária ou tire dúvidas sobre suplementação sem
+              sair da página:
+            </p>
+            <div class="botoes-utilitarios">
+              <a href="../cronofit/index.html" class="botao-utilitario">
+                <span>CronoFit — Agenda Pré &amp; Pós-Treino</span>
+                <span class="icone-seta">→</span>
+              </a>
+              <a
+                href="calculadora-macros.html"
+                data-page="calculadora"
+                class="link-pagina botao-utilitario"
+              >
+                <span>Calculadora de Macros Diários</span>
+                <span class="icone-seta">→</span>
+              </a>
+              <a
+                href="suplementacao.html"
+                data-page="suplementos"
+                class="link-pagina botao-utilitario"
+              >
+                <span>Guia de Suplementos com Evidência</span>
+                <span class="icone-seta">→</span>
+              </a>
+              <a
+                href="planos.html"
+                data-page="planos"
+                class="link-pagina botao-utilitario"
+              >
+                <span>Combinações de Cardápio (Cutting/Bulking)</span>
+                <span class="icone-seta">→</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Rodapé Semântico -->
+      <footer class="rodape-principal">
+        <div class="rodape-conteudo">
+          <div class="rodape-coluna-marca">
+            <h5>FitChef — Cozinha de Performance</h5>
+            <p class="texto-esquerda">© Guia de receitas fitness 2026.</p>
+          </div>
+          <div class="rodape-lista-links">
+            <a href="#receitas" class="link-interno" aria-current="page">Receitas</a>
+            <a href="../cronofit/index.html">Agenda</a>
+            <a href="../fitmap-site/index.html">Mapa</a>
+            <a href="../site_caua/index.html">Treinos</a>
+            <a href="../calistenia/index.html">Calistenia</a>
+            <a href="../alongamentos/index.html">Alongamentos</a>
+            <a
+              href="calculadora-macros.html"
+              data-page="calculadora"
+              class="link-pagina"
+              >Calculadora</a
+            >
+            <a href="../login.html" class="link-autenticacao">Entrar</a>
+          </div>
+          <p class="creditos">Villeneive Dias de Andrade · 2º P</p>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Banner de propaganda flutuante padronizado (Max Titanium) -->
+    <iframe
+      id="iframe-propaganda"
+      class="iframe-propaganda-padrao"
+      src="../propaganda/Propaganda_JQuery.html"
+      title="Propaganda Max Titanium"
+    ></iframe>
+
+    <!-- Janela Interativa para Páginas Internas (Calculadora de Macros, Guia de Suplementos, Planos, Sobre, Termos) -->
+    <div
+      id="janela-pagina"
+      class="janela-pagina"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="janela-titulo"
+      hidden
+    >
+      <div class="janela-cartao">
+        <div class="janela-cabecalho">
+          <h3 id="janela-titulo">Página Interna</h3>
+          <button
+            type="button"
+            id="botao-fechar-janela"
+            class="fechar-janela"
+            aria-label="Fechar janela"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="janela-corpo" class="janela-corpo"></div>
+      </div>
+    </div>
+
+    <!-- JS Externo -->
+    <script src="../menu/drawer.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

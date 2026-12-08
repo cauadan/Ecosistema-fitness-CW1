@@ -1,0 +1,1742 @@
+/*
+   PALETA DE CORES (DA IMAGEM) & REGRA 60-30-10
+   - 60% Dominante Claro: #F3F6FB (Fundo principal, cartões, áreas de leitura)
+   - 30% Secundária Escura/Neutra: #0B1220, #2E3A4A, #A8B4C8 (Cabeçalho, Rodapé, Textos, Bordas)
+   - 10% Destaque Vibrante/Fitness: #0076FF (chamadas para ação, Links ativos, Selos, Favoritos)
+   */
+
+:root {
+    --color-dominant-light: #F3F6FB;
+    --color-surface-white: #FFFFFF;
+    --color-secondary-neutral: #A8B4C8;
+    --color-secondary-slate: #2E3A4A;
+    --color-secondary-dark: #0B1220;
+    --color-accent-vibrant: #0076FF;
+    --color-accent-hover: #005ECC;
+    --color-error: #D92D20;
+    --color-success: #067647;
+
+    --border-hairline: rgba(168, 180, 200, 0.55);
+    --border-subtle-dark: rgba(168, 180, 200, 0.18);
+    --shadow-card: 0 10px 28px -6px rgba(11, 18, 32, 0.06), 0 2px 6px -1px rgba(11, 18, 32, 0.04);
+    --shadow-card-hover: 0 18px 36px -8px rgba(11, 18, 32, 0.12), 0 4px 10px -2px rgba(11, 18, 32, 0.05);
+
+    --font-heading: 'Futurama', 'Exo 2', sans-serif;
+    --font-body: 'Manrope', sans-serif;
+    --radius-btn: 8px;
+    --radius-card: 12px;
+}
+
+/* Zerar margens e espaçamento global (line-height: 1.5 em todo o texto) */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--color-secondary-dark);
+    color: var(--color-secondary-dark);
+    line-height: 1.5;
+    overflow-x: hidden;
+}
+
+.somente-leitor-de-tela {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Computador: Conteúdo centralizado com bordas verticais (layout caixa fixo com margens auto) */
+#envoltorio-site.conteiner-pagina {
+    max-width: 1260px;
+    width: 100%;
+    margin: 0 auto;
+    background-color: var(--color-secondary-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Tipografia Hierárquica Editorial (h1 a h6 com fonte Futurama) */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-secondary-dark);
+    line-height: 1.5;
+    margin-bottom: 0.35rem;
+}
+
+h1 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+h2 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    color: var(--color-secondary-dark);
+}
+
+h3 {
+    font-size: 1.14rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+h4 {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--color-accent-vibrant);
+    font-variant-numeric: tabular-nums;
+}
+
+h5 {
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-secondary-slate);
+}
+
+h6 {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-accent-vibrant);
+}
+
+p, li, td, th, label, input, select, textarea, small, summary, button {
+    line-height: 1.5;
+}
+
+p {
+    color: var(--color-secondary-slate);
+    font-size: 0.95rem;
+}
+
+/* Classes de Alinhamento de Parágrafos */
+.texto-esquerda { text-align: left; margin-bottom: 0.75rem; }
+.texto-centro { text-align: center; margin-bottom: 0.75rem; }
+.texto-direita { text-align: right; margin-bottom: 0.75rem; }
+.texto-justificado { text-align: justify; margin-bottom: 0.75rem; }
+
+/* Formatação distinta de Links (Internos, Entre Páginas e Externos) */
+a.link-interno {
+    color: var(--color-secondary-dark);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+a.link-interno:hover {
+    color: var(--color-accent-vibrant);
+}
+
+a.link-pagina {
+    color: var(--color-secondary-slate);
+    text-decoration: underline;
+    text-decoration-color: var(--color-secondary-neutral);
+    text-underline-offset: 3px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+a.link-pagina:hover {
+    color: var(--color-accent-vibrant);
+    text-decoration-color: var(--color-accent-vibrant);
+}
+
+/* Links externos formatados diferentemente do padrão com seta sempre ao lado */
+a.link-externo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+    color: var(--color-accent-vibrant);
+    background-color: rgba(0, 118, 255, 0.08);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 118, 255, 0.25);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.82rem;
+    transition: all 0.2s ease;
+}
+
+a.link-externo:hover {
+    background-color: var(--color-accent-vibrant);
+    color: var(--color-dominant-light);
+    border-color: var(--color-accent-vibrant);
+}
+
+a.link-externo .icone-externo {
+    transition: transform 0.2s ease;
+}
+
+a.link-externo:hover .icone-externo {
+    transform: translate(1px, -1px);
+}
+
+.icone-seta,
+.icone-externo {
+    display: inline-block;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+/*
+   CABEÇALHO COM MENU HAMBÚRGUER LATERAL, BARRA DE PESQUISA E ATALHOS
+   */
+.cabecalho-principal {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-dominant-light);
+    padding: 0.9rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-subtle-dark);
+}
+
+.cabecalho-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    flex-shrink: 0;
+}
+
+.area-marca {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+}
+
+.titulos-marca h1 {
+    color: var(--color-dominant-light);
+    margin-bottom: 0;
+}
+
+.titulos-marca h6 {
+    color: var(--color-secondary-neutral);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0;
+}
+
+/* Botão Hambúrguer Sempre Visível para acionar o Menu Lateral */
+.menu-hamburguer {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 40px;
+    height: 36px;
+    padding: 9px 9px;
+    background-color: rgba(46, 58, 74, 0.55);
+    border: 1px solid var(--border-subtle-dark);
+    border-radius: var(--radius-btn);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.menu-hamburguer:hover {
+    background-color: var(--color-secondary-slate);
+    border-color: var(--color-secondary-neutral);
+}
+
+.menu-hamburguer .bar {
+    height: 2px;
+    width: 100%;
+    background-color: var(--color-dominant-light);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-hamburguer.is-active .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.menu-hamburguer.is-active .bar:nth-child(2) {
+    opacity: 0;
+}
+.menu-hamburguer.is-active .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Navegação Rápida no Topo com setas estritamente ao lado (inline-flex + nowrap) */
+.navegacao-rapida-topo {
+    flex-shrink: 0;
+}
+
+.lista-navegacao-topo {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.lista-navegacao-topo > li {
+    position: relative;
+}
+
+.lista-navegacao-topo .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    white-space: nowrap;
+    padding: 0.45rem 0.75rem;
+    color: var(--color-dominant-light);
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-body);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.lista-navegacao-topo .nav-link:hover {
+    background-color: rgba(46, 58, 74, 0.75);
+    color: var(--color-dominant-light);
+}
+
+.lista-navegacao-topo .link-externo {
+    margin-left: 0.35rem;
+    color: var(--color-dominant-light);
+    background-color: rgba(0, 118, 255, 0.18);
+    border: 1px solid rgba(0, 118, 255, 0.45);
+    padding: 0.38rem 0.8rem;
+}
+
+.lista-navegacao-topo .link-externo:hover {
+    background-color: var(--color-accent-vibrant);
+}
+
+/* Menu suspenso do cabeçalho */
+.menu-suspenso-lista {
+    list-style: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 215px;
+    background-color: var(--color-secondary-dark);
+    border: 1px solid var(--color-secondary-slate);
+    border-radius: var(--radius-card);
+    padding: 0.45rem;
+    display: none;
+    box-shadow: 0 16px 36px rgba(11, 18, 32, 0.45);
+    z-index: 1050;
+}
+
+.menu-suspenso:hover .menu-suspenso-lista,
+.menu-suspenso:focus-within .menu-suspenso-lista {
+    display: block;
+}
+
+.menu-suspenso-lista li a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    padding: 0.5rem 0.8rem;
+    color: var(--color-dominant-light);
+    text-decoration: none;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+.menu-suspenso-lista li a:hover {
+    background-color: var(--color-accent-vibrant);
+    color: var(--color-dominant-light);
+}
+
+/*
+   MENU LATERAL DE BARRINHAS (GAVETA DESLIZANTE)
+   */
+.gaveta-sobreposicao {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(11, 18, 32, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 1100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.gaveta-sobreposicao.ativo {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.gaveta-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 310px;
+    max-width: 85vw;
+    height: 100vh;
+    background-color: var(--color-secondary-dark);
+    border-right: 1px solid var(--color-secondary-slate);
+    z-index: 1200;
+    transform: translateX(-100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    padding: 1.5rem;
+}
+
+.gaveta-lateral.ativo {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-subtle-dark);
+}
+
+.drawer-kicker {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent-vibrant);
+    font-weight: 700;
+}
+
+.drawer-title {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--color-dominant-light);
+}
+
+.fechar-gaveta {
+    background-color: rgba(46, 58, 74, 0.6);
+    color: var(--color-dominant-light);
+    border: 1px solid var(--border-subtle-dark);
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: background-color 0.2s ease;
+}
+
+.fechar-gaveta:hover {
+    background-color: var(--color-accent-vibrant);
+}
+
+.gaveta-lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.gaveta-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    white-space: nowrap;
+    padding: 0.6rem 0.85rem;
+    color: var(--color-dominant-light);
+    background-color: transparent;
+    border: none;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s ease;
+}
+
+.gaveta-link:hover {
+    background-color: rgba(46, 58, 74, 0.7);
+    color: var(--color-dominant-light);
+}
+
+.gaveta-suspensa .icone-seta {
+    transition: transform 0.2s ease;
+    color: var(--color-secondary-neutral);
+}
+
+.gaveta-suspensa.aberta .icone-seta {
+    transform: rotate(180deg);
+    color: var(--color-accent-vibrant);
+}
+
+.gaveta-submenu {
+    list-style: none;
+    display: none;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0.2rem 0 0.5rem 0.85rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--color-secondary-slate);
+}
+
+.gaveta-suspensa.aberta .gaveta-submenu {
+    display: flex;
+}
+
+.gaveta-submenu li a {
+    display: block;
+    padding: 0.42rem 0.65rem;
+    color: var(--color-secondary-neutral);
+    text-decoration: none;
+    font-size: 0.85rem;
+    border-radius: 6px;
+}
+
+.gaveta-submenu li a:hover {
+    color: var(--color-dominant-light);
+    background-color: rgba(46, 58, 74, 0.5);
+}
+
+.gaveta-item-externo {
+    margin-top: 0.35rem;
+}
+
+.gaveta-item-externo .link-externo {
+    width: 100%;
+    justify-content: space-between;
+    border-radius: var(--radius-btn);
+    padding: 0.5rem 0.85rem;
+    color: var(--color-dominant-light);
+    background-color: rgba(46, 58, 74, 0.45);
+    border-color: var(--border-subtle-dark);
+}
+
+/*
+   LAYOUT ESTRUTURAL COM CSS GRID E RITMO EDITORIAL
+   */
+.grade-conteudo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 2.25rem;
+    padding: 2.25rem 2rem;
+    flex: 1;
+    width: 100%;
+    align-items: start;
+    background-color: var(--color-dominant-light);
+    border-left: 1px solid rgba(168, 180, 200, 0.35);
+    border-right: 1px solid rgba(168, 180, 200, 0.35);
+}
+
+.conteudo-principal,
+.barra-lateral {
+    min-width: 0;
+}
+
+.conteudo-principal {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* Seção Editorial de Abertura (Sem aspecto de caixa genérica) */
+.secao-heroi {
+    background-color: var(--color-surface-white);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: 2rem 2.25rem;
+    box-shadow: var(--shadow-card);
+    position: relative;
+}
+
+.sobretitulo-editorial {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.sobretitulo-editorial h6 {
+    margin-bottom: 0;
+}
+
+.kicker-divider {
+    height: 1px;
+    width: 32px;
+    background-color: var(--color-secondary-neutral);
+}
+
+.tempo-leitura {
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--color-secondary-slate);
+}
+
+.secao-heroi h2 {
+    font-size: 2rem;
+    margin-bottom: 0.35rem;
+}
+
+.secao-heroi h3 {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 1.08rem;
+    color: var(--color-secondary-slate);
+    margin-bottom: 1.35rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+/* Uso obrigatório da propriedade Float em um componente interno — Nota do Nutricionista */
+.caixa-destaque-flutuante {
+    float: right;
+    width: 245px;
+    margin: 0.15rem 0 1rem 1.5rem;
+    padding: 1.2rem;
+    background-color: var(--color-secondary-dark);
+    color: var(--color-dominant-light);
+    border-radius: var(--radius-card);
+    box-shadow: 0 12px 24px -6px rgba(11, 18, 32, 0.25);
+}
+
+.etiqueta-destaque {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-dominant-light);
+    background-color: var(--color-accent-vibrant);
+    padding: 0.15rem 0.55rem;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+}
+
+.caixa-destaque-flutuante h4 {
+    color: var(--color-dominant-light);
+    font-size: 1rem;
+    margin-bottom: 0.1rem;
+}
+
+.caixa-destaque-flutuante h5 {
+    color: var(--color-secondary-neutral);
+    font-size: 0.72rem;
+    margin-bottom: 0.55rem;
+}
+
+.caixa-destaque-flutuante p {
+    color: var(--color-dominant-light);
+    font-size: 0.84rem;
+    margin-bottom: 0;
+}
+
+.secao-heroi::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.heroi-metricas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-hairline);
+    clear: both;
+}
+
+.item-metrica {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-metrica strong {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-secondary-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+.item-metrica span {
+    font-size: 0.8rem;
+    color: var(--color-secondary-slate);
+    font-weight: 500;
+}
+
+/*
+   SEÇÃO DE RECEITAS (CADERNO GASTRONÔMICO COM FOTOS REAIS)
+   */
+.secao-receitas {
+    display: flex;
+    flex-direction: column;
+}
+
+.cabecalho-secao {
+    margin-bottom: 1.25rem;
+}
+
+.cabecalho-secao-compacto {
+    margin-bottom: 1rem;
+}
+
+.linha-titulo-secao {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.4rem;
+}
+
+.pilula-contagem {
+    background-color: rgba(46, 58, 74, 0.08);
+    color: var(--color-secondary-slate);
+    border: 1px solid var(--border-hairline);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+
+.barra-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.85rem;
+}
+
+.chip-filtro {
+    background-color: var(--color-surface-white);
+    color: var(--color-secondary-slate);
+    border: 1px solid var(--border-hairline);
+    border-radius: 999px;
+    padding: 0.4rem 0.95rem;
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chip-filtro:hover {
+    border-color: var(--color-secondary-slate);
+    color: var(--color-secondary-dark);
+}
+
+.chip-filtro.ativo {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-dominant-light);
+    border-color: var(--color-secondary-dark);
+}
+
+.sem-resultados {
+    background-color: var(--color-surface-white);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: 2rem;
+    text-align: center;
+    margin-top: 1rem;
+}
+
+/* Grade de Receitas (CSS Grid) */
+.grade-receitas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.cartao-receita {
+    background-color: var(--color-surface-white);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.cartao-receita:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-secondary-neutral);
+    box-shadow: var(--shadow-card-hover);
+}
+
+/* Fotografia Culinária no Topo do Cartão */
+.cartao-midia {
+    position: relative;
+    height: 195px;
+    width: 100%;
+    overflow: hidden;
+    background-color: var(--color-secondary-dark);
+}
+
+.cartao-midia img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cartao-receita:hover .cartao-midia img {
+    transform: scale(1.04);
+}
+
+.cartao-midia::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 18, 32, 0.45) 0%, rgba(11, 18, 32, 0) 45%, rgba(11, 18, 32, 0.35) 100%);
+    pointer-events: none;
+}
+
+.selos {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.selo {
+    font-size: 0.68rem;
+    font-weight: 800;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.selo-categoria {
+    background-color: rgba(11, 18, 32, 0.85);
+    backdrop-filter: blur(4px);
+    color: var(--color-dominant-light);
+}
+
+.classe-hiper {
+    background-color: var(--color-accent-vibrant);
+    color: var(--color-dominant-light);
+}
+
+.classe-hipo {
+    background-color: rgba(46, 58, 74, 0.9);
+    backdrop-filter: blur(4px);
+    color: var(--color-dominant-light);
+}
+
+.pilula-tempo-preparo {
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    z-index: 2;
+    background-color: rgba(243, 246, 251, 0.94);
+    color: var(--color-secondary-dark);
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+}
+
+.cartao-conteudo {
+    padding: 1.25rem 1.35rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.cartao-conteudo h3 {
+    font-size: 1.15rem;
+    margin-bottom: 0.1rem;
+}
+
+.cartao-conteudo h4 {
+    padding-bottom: 0.55rem;
+    margin-bottom: 0.35rem;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.cartao-conteudo p {
+    font-size: 0.88rem;
+    color: var(--color-secondary-slate);
+}
+
+/* Acordeão Minimalista de Ingredientes e Preparo */
+.detalhes-receita {
+    background-color: var(--color-dominant-light);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-btn);
+    margin-top: 0.4rem;
+    overflow: hidden;
+}
+
+.detalhes-resumo {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.55rem 0.85rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--color-secondary-dark);
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s ease;
+}
+
+.detalhes-resumo:hover {
+    background-color: rgba(168, 180, 200, 0.2);
+}
+
+.detalhes-resumo::-webkit-details-marker {
+    display: none;
+}
+
+.detalhes-receita[open] .detalhes-resumo {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-dominant-light);
+}
+
+.detalhes-receita[open] .detalhes-resumo .icone-seta {
+    transform: rotate(180deg);
+}
+
+.detalhes-corpo {
+    padding: 0.9rem 1rem;
+    font-size: 0.85rem;
+    background-color: var(--color-surface-white);
+}
+
+.detalhes-corpo h5 {
+    margin-top: 0.25rem;
+    margin-bottom: 0.35rem;
+    color: var(--color-secondary-dark);
+}
+
+.lista-ingredientes {
+    margin: 0.25rem 0 0.85rem 1.15rem;
+    color: var(--color-secondary-slate);
+    font-size: 0.84rem;
+}
+
+.lista-ingredientes li {
+    margin-bottom: 0.25rem;
+}
+
+.lista-ingredientes:last-child {
+    margin-bottom: 0;
+}
+
+/* Elemento Favoritar: Botão simulado usando uma <div> com bordas arredondadas e cor de fundo */
+div.botao-favorito {
+    margin: 0 1.35rem 1.25rem;
+    background-color: var(--color-dominant-light);
+    color: var(--color-secondary-slate);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-btn);
+    padding: 0.55rem 0.9rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.84rem;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+}
+
+div.botao-favorito:hover {
+    background-color: var(--color-secondary-slate);
+    color: var(--color-dominant-light);
+    border-color: var(--color-secondary-slate);
+}
+
+div.botao-favorito.favoritado {
+    background-color: var(--color-accent-vibrant);
+    color: var(--color-dominant-light);
+    border-color: var(--color-accent-vibrant);
+    box-shadow: 0 4px 12px rgba(0, 118, 255, 0.25);
+}
+
+/*
+   TABELA NUTRICIONAL (DESIGN EDITORIAL DE DADOS TABULARES)
+   */
+.secao-nutricao,
+.bloco-formulario {
+    background-color: var(--color-surface-white);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: 1.85rem 2rem;
+    box-shadow: var(--shadow-card);
+}
+
+.tabela-responsiva {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 1rem;
+    border-radius: var(--radius-btn);
+    border: 1px solid var(--border-hairline);
+}
+
+.tabela-nutricao {
+    width: 100%;
+    min-width: 640px;
+    border-collapse: collapse;
+    background-color: var(--color-surface-white);
+    font-size: 0.86rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.tabela-nutricao thead {
+    background-color: var(--color-dominant-light);
+    border-bottom: 2px solid var(--color-secondary-neutral);
+}
+
+.tabela-nutricao th {
+    padding: 0.75rem 0.9rem;
+    text-align: left;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-secondary-slate);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.tabela-nutricao td {
+    padding: 0.8rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-hairline);
+    color: var(--color-secondary-slate);
+    white-space: nowrap;
+}
+
+.tabela-nutricao tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela-nutricao tbody tr:hover {
+    background-color: var(--color-dominant-light);
+}
+
+.tabela-nutricao td strong {
+    color: var(--color-secondary-dark);
+}
+
+.destaque-macros {
+    color: var(--color-accent-vibrant) !important;
+    font-weight: 800;
+}
+
+.etiqueta-tabela {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+}
+
+.tag-hiper {
+    background-color: rgba(0, 118, 255, 0.1);
+    color: var(--color-accent-vibrant);
+}
+
+.tag-hipo {
+    background-color: rgba(46, 58, 74, 0.1);
+    color: var(--color-secondary-slate);
+}
+
+/*
+   VÍDEO DO YOUTUBE SHORTS (BLOCO EDITORIAL VERTICAL 9:16 EM #0B1220)
+   */
+.secao-video {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-dominant-light);
+    border-radius: var(--radius-card);
+    padding: 2.25rem;
+    box-shadow: var(--shadow-card);
+}
+
+.layout-video-shorts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 2rem;
+    align-items: center;
+}
+
+.pilula-shorts {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-dominant-light);
+    background-color: var(--color-accent-vibrant);
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+}
+
+.cabecalho-video h2 {
+    color: var(--color-dominant-light);
+    margin-bottom: 0.5rem;
+}
+
+.cabecalho-video p {
+    color: var(--color-secondary-neutral);
+    margin-bottom: 1rem;
+}
+
+.destaques-video {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin: 0 0 1.35rem 0;
+    padding: 1rem 1.15rem;
+    background-color: rgba(46, 58, 74, 0.45);
+    border: 1px solid var(--border-subtle-dark);
+    border-radius: var(--radius-btn);
+}
+
+.destaques-video li {
+    font-size: 0.85rem;
+    color: var(--color-dominant-light);
+    position: relative;
+    padding-left: 1.1rem;
+}
+
+.destaques-video li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--color-accent-vibrant);
+    font-weight: 800;
+}
+
+.destaques-video strong {
+    color: var(--color-dominant-light);
+}
+
+.botao-video-externo {
+    color: var(--color-dominant-light) !important;
+    background-color: rgba(0, 118, 255, 0.2) !important;
+    border-color: var(--color-accent-vibrant) !important;
+    padding: 0.45rem 0.95rem !important;
+}
+
+.botao-video-externo:hover {
+    background-color: var(--color-accent-vibrant) !important;
+}
+
+.palco-video-shorts {
+    display: flex;
+    justify-content: center;
+}
+
+.envoltorio-video.envoltorio-shorts {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 9 / 16;
+    height: auto;
+    padding-bottom: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 2px solid var(--color-secondary-slate);
+    background-color: #000;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+}
+
+.envoltorio-video.envoltorio-shorts iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    z-index: 1;
+}
+
+.capa-yt {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    padding: 0;
+    background: #0B1220;
+    cursor: pointer;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: opacity 0.25s ease;
+}
+
+.capa-yt.reproduzindo {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.capa-yt img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.18);
+    transition: transform 0.35s ease;
+}
+
+.capa-yt:hover img {
+    transform: scale(1.24);
+}
+
+.degrade-capa-yt {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(11, 18, 32, 0.25) 0%, rgba(11, 18, 32, 0.45) 55%, rgba(11, 18, 32, 0.88) 100%);
+}
+
+.botao-reproduzir-yt {
+    position: relative;
+    z-index: 2;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background-color: var(--color-accent-vibrant);
+    color: var(--color-dominant-light);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px rgba(0, 118, 255, 0.55);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.capa-yt:hover .botao-reproduzir-yt {
+    transform: scale(1.08);
+    background-color: var(--color-accent-hover);
+}
+
+.legenda-capa-yt {
+    position: absolute;
+    bottom: 16px;
+    z-index: 2;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--color-dominant-light);
+    background-color: rgba(11, 18, 32, 0.78);
+    backdrop-filter: blur(4px);
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle-dark);
+}
+
+/*
+   FORMULÁRIO ("ENVIE A SUA RECEITA")
+   */
+.grade-formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.1rem;
+    margin-top: 1rem;
+}
+
+.grupo-do-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+}
+
+.grupo-do-campo.largura-total {
+    margin-top: 1.1rem;
+}
+
+.grupo-do-campo label {
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: var(--color-secondary-dark);
+}
+
+.grupo-do-campo input,
+.grupo-do-campo select,
+.grupo-do-campo textarea {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--color-secondary-neutral);
+    border-radius: var(--radius-btn);
+    background-color: var(--color-dominant-light);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-secondary-dark);
+    transition: all 0.2s ease;
+}
+
+.grupo-do-campo input:focus,
+.grupo-do-campo select:focus,
+.grupo-do-campo textarea:focus {
+    outline: none;
+    background-color: var(--color-surface-white);
+    border-color: var(--color-accent-vibrant);
+    box-shadow: 0 0 0 3px rgba(0, 118, 255, 0.15);
+}
+
+.grupo-do-campo input.campo-com-erro,
+.grupo-do-campo select.campo-com-erro,
+.grupo-do-campo textarea.campo-com-erro {
+    border-color: var(--color-error);
+    background-color: #FFF5F5;
+}
+
+.texto-erro {
+    color: var(--color-error);
+    font-size: 0.76rem;
+    font-weight: 600;
+    min-height: 1.1rem;
+}
+
+.retorno-formulario {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-btn);
+    font-weight: 600;
+    font-size: 0.88rem;
+    display: none;
+}
+
+.retorno-formulario.erro {
+    display: block;
+    background-color: #FEE4E2;
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+}
+
+.retorno-formulario.sucesso {
+    display: block;
+    background-color: #DCFAE6;
+    color: var(--color-success);
+    border: 1px solid var(--color-success);
+}
+
+.acoes-do-formulario {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.botao-primario,
+.botao-secundario {
+    padding: 0.68rem 1.35rem;
+    border-radius: var(--radius-btn);
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.botao-primario {
+    background-color: var(--color-accent-vibrant);
+    color: var(--color-dominant-light);
+}
+
+.botao-primario:hover {
+    background-color: var(--color-accent-hover);
+    transform: translateY(-1px);
+}
+
+.botao-secundario {
+    background-color: var(--color-dominant-light);
+    color: var(--color-secondary-slate);
+    border: 1px solid var(--border-hairline);
+}
+
+.botao-secundario:hover {
+    background-color: var(--color-secondary-slate);
+    color: var(--color-dominant-light);
+}
+
+/*
+   BARRA LATERAL (ASIDE), JANELA DE PÁGINAS E RODAPÉ
+   */
+.barra-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: sticky;
+    top: 84px;
+}
+
+.painel-informativo {
+    background-color: var(--color-surface-white);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    padding: 1.4rem;
+    box-shadow: var(--shadow-card);
+}
+
+.linha-sobretitulo-painel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.25rem;
+}
+
+.linha-sobretitulo-painel h6 {
+    margin-bottom: 0;
+}
+
+.contador-favoritos {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-dominant-light);
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.74rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.lista-resumo-favoritos {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--color-secondary-slate);
+    margin-top: 0.5rem;
+}
+
+.lista-resumo-favoritos li {
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border-hairline);
+    font-weight: 600;
+    color: var(--color-secondary-dark);
+}
+
+.lista-resumo-favoritos li.favoritos-vazio {
+    font-weight: 400;
+    color: var(--color-secondary-slate);
+    border-bottom: none;
+    background-color: var(--color-dominant-light);
+    padding: 0.75rem;
+    border-radius: var(--radius-btn);
+    font-size: 0.82rem;
+}
+
+.propaganda-linha-rotulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+
+.propaganda-linha-rotulo h6 {
+    color: var(--color-secondary-slate);
+    margin-bottom: 0;
+}
+
+.propaganda-patrocinio {
+    font-size: 0.66rem;
+    font-weight: 700;
+    color: var(--color-secondary-slate);
+    background-color: var(--color-dominant-light);
+    padding: 0.1rem 0.45rem;
+    border-radius: 4px;
+}
+
+.propaganda-quadro {
+    width: 100%;
+    height: 320px;
+    border: none;
+    border-radius: var(--radius-btn);
+    display: block;
+}
+
+.botoes-utilitarios {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.botao-utilitario {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--color-dominant-light);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-btn);
+    padding: 0.6rem 0.85rem;
+    text-decoration: none !important;
+    font-size: 0.84rem;
+    color: var(--color-secondary-dark) !important;
+    transition: all 0.2s ease;
+}
+
+.botao-utilitario:hover {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-dominant-light) !important;
+    border-color: var(--color-secondary-dark);
+}
+
+/* Janela para as páginas internas (Calculadora, Suplementos, Planos, Sobre, Termos) */
+.janela-pagina {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(11, 18, 32, 0.72);
+    backdrop-filter: blur(3px);
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.janela-pagina[hidden] {
+    display: none;
+}
+
+.janela-cartao {
+    background-color: var(--color-surface-white);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-card);
+    max-width: 600px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 1.75rem;
+    box-shadow: 0 24px 60px rgba(11, 18, 32, 0.45);
+}
+
+.janela-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.85rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-hairline);
+}
+
+.fechar-janela {
+    background-color: var(--color-dominant-light);
+    color: var(--color-secondary-dark);
+    border: 1px solid var(--border-hairline);
+    border-radius: 8px;
+    width: 34px;
+    height: 34px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.fechar-janela:hover {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-dominant-light);
+}
+
+.caixa-calculo-macros {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.85rem;
+    margin: 1rem 0;
+}
+
+.resultado-macros {
+    background-color: var(--color-dominant-light);
+    border-left: 3px solid var(--color-accent-vibrant);
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.rodape-principal {
+    background-color: var(--color-secondary-dark);
+    color: var(--color-dominant-light);
+    padding: 2rem;
+    border-top: 1px solid var(--border-subtle-dark);
+}
+
+.rodape-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.rodape-conteudo h5 {
+    color: var(--color-dominant-light);
+    margin-bottom: 0.2rem;
+}
+
+.rodape-conteudo p {
+    color: var(--color-secondary-neutral);
+    font-size: 0.84rem;
+    margin-bottom: 0;
+}
+
+.rodape-lista-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+.rodape-lista-links a,
+.rodape-lista-links a:visited {
+    color: var(--color-secondary-neutral) !important;
+    font-size: 0.86rem;
+    text-decoration: none !important;
+    transition: color 0.2s ease;
+}
+
+.rodape-lista-links a:hover {
+    color: var(--color-dominant-light) !important;
+}
+
+.rodape-lista-links a[aria-current],
+.rodape-lista-links a[aria-current]:visited {
+    color: #0076FF !important;
+    font-weight: 700;
+    text-decoration: underline 3px !important;
+    text-underline-offset: 5px;
+}
+
+/*
+   RESPONSIVIDADE TOTAL (TABLET E CELULAR)
+   */
+@media (max-width: 1024px) {
+    .navegacao-rapida-topo {
+        display: none;
+    }
+
+    .grade-conteudo {
+        grid-template-columns: minmax(0, 1fr);
+        border-left: none;
+        border-right: none;
+    }
+
+    .barra-lateral {
+        position: static;
+    }
+}
+
+@media (max-width: 900px) {
+    .rodape-principal,
+    .rodape-conteudo,
+    .rodape-lista-links {
+        display: flex;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .rodape-coluna-marca,
+    .rodape-coluna-marca .texto-esquerda {
+        text-align: center;
+    }
+}
+
+@media (max-width: 768px) {
+    .cabecalho-principal {
+        flex-wrap: wrap;
+        padding: 0.85rem 1rem;
+    }
+
+    .grade-conteudo {
+        padding: 1.25rem 1rem;
+    }
+
+    .secao-heroi,
+    .secao-nutricao,
+    .secao-video,
+    .bloco-formulario {
+        padding: 1.35rem;
+    }
+
+    .secao-heroi h2 {
+        font-size: 1.55rem;
+    }
+
+    .caixa-destaque-flutuante {
+        float: none;
+        width: 100%;
+        margin: 0 0 1.25rem 0;
+    }
+
+    .heroi-metricas {
+        grid-template-columns: 1fr;
+        gap: 0.65rem;
+    }
+
+    .grade-receitas,
+    .grade-formulario,
+    .caixa-calculo-macros,
+    .layout-video-shorts {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .acoes-do-formulario {
+        flex-direction: column;
+    }
+
+    .botao-primario,
+    .botao-secundario {
+        width: 100%;
+    }
+
+    .rodape-principal,
+    .rodape-conteudo,
+    .rodape-lista-links {
+        display: flex;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .rodape-coluna-marca,
+    .rodape-coluna-marca .texto-esquerda {
+        text-align: center;
+    }
+}

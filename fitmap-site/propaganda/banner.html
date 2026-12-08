@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>JQuery - Banner Flutuante Vivo</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.1/jquery.min.js"></script>
+    <script type="text/javascript">
+      $(function () {
+        var $conteudo = $("#conteudo").width(); // largura total
+        var $banner = $("#banner"); // objeto banner
+        var $tempo = 8; // segundos
+        var $intervalo;
+
+        // evento click para fechar o banner
+        $(".fechar").click(function (event) {
+          event.preventDefault();
+          event.stopPropagation();
+          fechar();
+        });
+
+        // funcao que fechará o banner
+        function fechar() {
+          pararContagem();
+          $("#banner").hide();
+          // Notifica a página pai (se estiver dentro de um iframe) para fechar o quadro
+          try {
+            if (window.parent && window.parent !== window) {
+              window.parent.postMessage("fecharBanner", "*");
+            }
+          } catch (e) {}
+        }
+
+        // funcao para contagem
+        function contador() {
+          $intervalo = window.setInterval(function () {
+            var tempoContagem = $("#contador").html();
+            var atualizaContagem = eval(tempoContagem) - eval(1);
+            $("#contador").html(atualizaContagem);
+
+            // chegando em zero o contador é parado
+            if (atualizaContagem <= 0) {
+              pararContagem();
+              fechar();
+            }
+          }, 1000);
+        }
+
+        // funcao para limpar o contador
+        function pararContagem() {
+          window.clearInterval($intervalo);
+        }
+
+        // deslocamento do banner
+        $banner.animate({ right: $conteudo / 8 }, 900).show();
+        // chamada da funcao que fará a contagem
+        contador();
+        // setando o tempo de execução do banner
+        setTimeout(fechar, $tempo * 1000);
+      });
+    </script>
+    <style type="text/css">
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: transparent;
+        overflow: hidden;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      #conteudo {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+      #banner {
+        position: absolute;
+        top: 10px;
+        right: 0;
+        width: 200px;
+        background-color: #660099;
+        border-radius: 12px;
+        z-index: 999999;
+        display: none;
+        overflow: hidden;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      }
+      #fechar {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        width: 26px;
+        height: 26px;
+        background-color: rgba(0, 0, 0, 0.75);
+        border-radius: 50%;
+        text-align: center;
+        line-height: 26px;
+        z-index: 10;
+        transition: background-color 0.2s;
+      }
+      #fechar:hover {
+        background-color: #e60000;
+      }
+      #fechar a {
+        color: #ffffff;
+        text-decoration: none;
+        display: block;
+        font-size: 13px;
+        font-weight: bold;
+      }
+      .link-propaganda {
+        display: block;
+        text-decoration: none;
+      }
+      .img-banner {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .rodape-banner {
+        background: #500078;
+        padding: 6px 10px;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 11px;
+      }
+      .rodape-banner .saiba-mais {
+        color: #ffb700;
+        font-weight: bold;
+      }
+      .rodape-banner .contador-texto {
+        opacity: 0.9;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="conteudo">
+      <div id="banner">
+        <div id="fechar">
+          <a href="#" title="Fechar" class="fechar">✕</a>
+        </div>
+        <a
+          href="https://vivo.com.br/para-voce"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-propaganda"
+          title="Acesse Vivo - Para Você"
+        >
+          <img
+            src="propaganda_vivo.jpg"
+            alt="Propaganda Vivo - Ironman"
+            class="img-banner"
+          />
+        </a>
+        <a
+          href="https://vivo.com.br/para-voce"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-propaganda"
+        >
+          <div class="rodape-banner">
+            <span class="saiba-mais">Saiba mais &rarr;</span>
+            <span class="contador-texto">Fecha em <span id="contador">8</span>s</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
+

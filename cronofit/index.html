@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CronoFit — Planejador independente de refeições pré e pós-treino por horários da semana, conectado ao acervo FitChef.">
+    <title>CronoFit | Rotina & Agenda Pré e Pós-Treino</title>
+
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Mesmas tipografias do ecossistema (Exo 2 + Manrope) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 local + Menu Sanduíche Unificado + Tema CronoFit -->
+    <link rel="stylesheet" href="../bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../menu/drawer.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="topo">
+
+    <!-- MENU SANDUÍCHE UNIFICADO (PORTAL INTEGRADO CW1) -->
+    <div class="gaveta" id="gaveta" aria-hidden="true">
+        <div class="gaveta-fundo" id="gaveta-fundo"></div>
+        <div class="gaveta-rolagem">
+            <nav class="gaveta-folha" tabindex="-1" aria-label="Menu principal CronoFit">
+                <div class="gaveta-cabecalho">
+                    <div>
+                        <span class="gaveta-sobretitulo">Portal Integrado CW1</span>
+                        <span class="gaveta-titulo">CronoFit</span>
+                    </div>
+                    <button type="button" id="gaveta-botao-x" class="gaveta-fechar" aria-label="Fechar menu">✕</button>
+                </div>
+
+                <div class="gaveta-secao">
+                    <span class="gaveta-secao-titulo">Navegação Interna</span>
+                    <ul class="gaveta-lista-navegacao">
+                        <li><a href="#topo">Início &amp; Metas</a></li>
+                        <li><a href="#agenda-semanal">Agenda da Semana</a></li>
+                        <li><a href="#receitas-treino">Sugestões Pré &amp; Pós</a></li>
+                    </ul>
+                </div>
+
+                <hr class="gaveta-divisor">
+
+                <div class="gaveta-secao">
+                    <span class="gaveta-secao-titulo">Projetos da Rede</span>
+                    <ul class="gaveta-lista-navegacao">
+                        <li><a href="../site_caua/index.html">Treinos (GymTrack)</a></li>
+                        <li><a href="../calistenia/index.html">Calistenia</a></li>
+                        <li><a href="../guia-fitness/index.html">Receitas (FitChef)</a></li>
+                        <li>
+                            <a href="index.html" aria-current="page">
+                                <span>Agenda (CronoFit)</span>
+                                <span class="gaveta-selo">Atual</span>
+                            </a>
+                        </li>
+                        <li><a href="../fitmap-site/index.html">Mapa (FitMap)</a></li>
+                        <li><a href="../alongamentos/index.html">Alongamentos (FitStretch)</a></li>
+                    </ul>
+                </div>
+
+                <div class="gaveta-item-conta">
+                    <a href="../login.html" class="gaveta-link-conta link-autenticacao">Entrar</a>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- 3) NAVBAR DO BOOTSTRAP + MENU SANDUÍCHE + BUTTON GROUP + DROPDOWN -->
+    <nav class="navbar navbar-expand-xl navbar-dark cronofit-navbar sticky-top" aria-label="Navegação Principal CronoFit">
+        <div class="container-xl">
+            <div class="d-flex align-items-center gap-2">
+                <!-- Botão Menu Sanduíche Unificado -->
+                <button
+                    id="gaveta-abrir"
+                    class="botao-menu-sanduiche"
+                    type="button"
+                    aria-label="Abrir menu de navegação do portal"
+                    aria-expanded="false"
+                    aria-controls="gaveta"
+                >
+                    <span class="barra-sanduiche" aria-hidden="true"></span>
+                    <span class="barra-sanduiche" aria-hidden="true"></span>
+                    <span class="barra-sanduiche" aria-hidden="true"></span>
+                </button>
+
+                <a class="navbar-brand d-flex align-items-center gap-2 m-0" href="index.html">
+                    <!-- Logotipo exclusivo do CronoFit em arquivo SVG -->
+                    <img src="assets/logo.svg" class="cronofit-logo" width="40" height="40" alt="Emblema CronoFit">
+                    <div class="d-flex flex-column lh-1">
+                        <span class="brand-name">CronoFit</span>
+                        <span class="brand-sub">por FitChef</span>
+                    </div>
+                </a>
+            </div>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cronofitNavbar" aria-controls="cronofitNavbar" aria-expanded="false" aria-label="Abrir menu de navegação">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="cronofitNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-xl-3 gap-xl-1">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#agenda-semanal">Agenda da Semana</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#receitas-treino">Sugestões Pré &amp; Pós</a>
+                    </li>
+                    <!-- 9) Dropdown conectando ao projeto principal FitChef -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Portal FitChef
+                        </a>
+                        <ul class="dropdown-menu cronofit-dropdown-dark">
+                            <li><a class="dropdown-item" href="../guia-fitness/index.html">Início — Receitas (FitChef)</a></li>
+                            <li><a class="dropdown-item" href="../guia-fitness/index.html#pre-treino">Pré-treino • Energia</a></li>
+                            <li><a class="dropdown-item" href="../guia-fitness/index.html#pos-treino">Pós-treino • Recuperação</a></li>
+                            <li><a class="dropdown-item" href="../guia-fitness/index.html#lanches">Lanches &amp; Snacks</a></li>
+                            <li><a class="dropdown-item" href="../guia-fitness/index.html#tabela-nutricional">Tabela Nutricional</a></li>
+                            <li><a class="dropdown-item" href="../guia-fitness/index.html#video-aula">Vídeo Aula (Shorts)</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="../guia-fitness/index.html#criar-receita">Enviar Receita no FitChef</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- 3) Button Group do Bootstrap para selecionar o Objetivo -->
+                <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-xl-0">
+                    <span class="goal-group-label d-none d-xxl-inline">Objetivo:</span>
+                    <div class="btn-group goal-btn-group" role="group" aria-label="Selecionar objetivo nutricional">
+                        <button type="button" class="btn btn-sm btn-goal active" data-goal="hipertrofia" aria-pressed="true">Ganho de Massa</button>
+                        <button type="button" class="btn btn-sm btn-goal" data-goal="cutting" aria-pressed="false">Definição</button>
+                        <button type="button" class="btn btn-sm btn-goal" data-goal="resistencia" aria-pressed="false">Resistência</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MOLDURA EDITORIAL DO PROJETO CRONOFIT -->
+    <div class="page-shell container-xl my-lg-4 px-0">
+
+        <!-- BLOCO 1: METAS (PROGRESS BAR LABELS) + CARROSSEL (GRID SYSTEM) -->
+        <header class="hero-band px-4 px-lg-5 py-4">
+            <div class="row g-4 align-items-center">
+                <!-- Coluna Esquerda: Título + Progress Bars com Labels + Botão da Modal -->
+                <div class="col-lg-5">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                        <span class="status-pill" id="active-goal-badge">Ganho de Massa • 2.850 kcal/dia</span>
+                        <span class="workout-clock-pill" id="training-time-badge"
+                            tabindex="0" data-bs-toggle="tooltip"
+                            title="Os horários de Pré-treino (-90 min) e Pós-treino (+90 min) ajustam-se automaticamente à sua hora de treino.">
+                            Treino às 18:30 ⓘ
+                        </span>
+                    </div>
+
+                    <h1 class="display-title mb-2">Cronograma Nutricional de Treino</h1>
+                    <p class="lead-copy mb-3" id="active-goal-desc">
+                        Planeje o que comer antes e depois de treinar ao longo da semana. As receitas vêm direto da cozinha experimental do <a href="../guia-fitness/index.html" class="partner-inline-link">FitChef</a>.
+                    </p>
+
+                    <!-- 8) PROGRESS BAR LABELS -->
+                    <div class="macro-bars-box p-3 rounded-3 mb-3" aria-label="Metas diárias de macronutrientes">
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between small fw-bold mb-1">
+                                <span>Proteínas diárias</span>
+                                <span class="tabular-nums macro-value" id="label-prot">168g de 180g</span>
+                            </div>
+                            <div class="progress cronofit-progress" role="progressbar" aria-label="Meta de proteínas" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100">
+                                <div id="bar-prot" class="progress-bar bar-fill-blue" style="width: 93%">93% atingido</div>
+                            </div>
+                        </div>
+
+                        <div class="mb-2">
+                            <div class="d-flex justify-content-between small fw-bold mb-1">
+                                <span>Carboidratos (energia)</span>
+                                <span class="tabular-nums macro-value" id="label-carb">285g de 320g</span>
+                            </div>
+                            <div class="progress cronofit-progress" role="progressbar" aria-label="Meta de carboidratos" aria-valuenow="89" aria-valuemin="0" aria-valuemax="100">
+                                <div id="bar-carb" class="progress-bar bar-fill-navy" style="width: 89%">89% atingido</div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="d-flex justify-content-between small fw-bold mb-1">
+                                <span>Gorduras boas &amp; fibras</span>
+                                <span class="tabular-nums macro-value" id="label-fat">64g de 75g</span>
+                            </div>
+                            <div class="progress cronofit-progress" role="progressbar" aria-label="Meta de gorduras boas" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+                                <div id="bar-fat" class="progress-bar bar-fill-green" style="width: 85%">85% atingido</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6) Botão que aciona a Janela Modal + Botão Restaurar Padrão -->
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-primary fw-bold px-3" id="open-modal-default-btn" data-bs-toggle="modal" data-bs-target="#customScheduleModal">
+                            Personalizar Horário ou Refeição
+                        </button>
+                        <button type="button" class="btn btn-outline-danger fw-semibold px-3 d-none" id="reset-schedule-btn"
+                            data-bs-toggle="tooltip" title="Desfazer alterações manuais e restaurar o cronograma padrão">
+                            Restaurar Padrão
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2) CARROSSEL COM COMANDOS DE NAVEGAÇÃO ENTRE AS IMAGENS -->
+                <div class="col-lg-7">
+                    <div id="workoutMealsCarousel" class="carousel slide cronofit-carousel" data-bs-ride="false">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#workoutMealsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1: Panqueca Pré-treino"></button>
+                            <button type="button" data-bs-target="#workoutMealsCarousel" data-bs-slide-to="1" aria-label="Slide 2: Bowl Pós-treino"></button>
+                            <button type="button" data-bs-target="#workoutMealsCarousel" data-bs-slide-to="2" aria-label="Slide 3: Smoothie Energético"></button>
+                        </div>
+
+                        <div class="carousel-inner rounded-3">
+                            <div class="carousel-item active">
+                                <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=1000&q=80" class="d-block w-100 carousel-img" alt="Panqueca dourada de aveia com banana">
+                                <div class="carousel-caption text-start">
+                                    <span class="carousel-tag tag-blue">Pré-treino • 90 min antes</span>
+                                    <h2 class="h5 fw-bold text-white mb-1">Panqueca Dourada de Aveia &amp; Banana</h2>
+                                    <p class="small mb-0 carousel-sub">580 kcal • 34g Proteína • Energia gradual para treino de força.</p>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80" class="d-block w-100 carousel-img" alt="Bowl de frango grelhado com quinoa e vegetais">
+                                <div class="carousel-caption text-start">
+                                    <span class="carousel-tag tag-dark">Pós-treino • Até 90 min após</span>
+                                    <h2 class="h5 fw-bold text-white mb-1">Bowl de Frango na Cúrcuma &amp; Quinoa</h2>
+                                    <p class="small mb-0 carousel-sub">365 kcal • 46g Proteína • Recuperação limpa e rápida absorção.</p>
+                                </div>
+                            </div>
+
+                            <div class="carousel-item">
+                                <img src="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1000&q=80" class="d-block w-100 carousel-img" alt="Smoothie cremoso de açaí puro com castanhas">
+                                <div class="carousel-caption text-start">
+                                    <span class="carousel-tag tag-blue">Pré ou Pós Rápido • 4 min</span>
+                                    <h2 class="h5 fw-bold text-white mb-1">Smoothie de Açaí Puro &amp; Castanhas</h2>
+                                    <p class="small mb-0 carousel-sub">640 kcal • 42g Proteína • Opção líquida prática para rotina corrida.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="carousel-control-prev" type="button" data-bs-target="#workoutMealsCarousel" data-bs-slide="prev" aria-label="Slide anterior">
+                            <span class="carousel-nav-circle" aria-hidden="true">
+                                <span class="carousel-control-prev-icon"></span>
+                            </span>
+                            <span class="visually-hidden">Anterior</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#workoutMealsCarousel" data-bs-slide="next" aria-label="Próximo slide">
+                            <span class="carousel-nav-circle" aria-hidden="true">
+                                <span class="carousel-control-next-icon"></span>
+                            </span>
+                            <span class="visually-hidden">Próximo</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="px-4 px-lg-5 py-4">
+
+            <!-- BLOCO 2: AGENDA DA SEMANA POR HORÁRIOS DO DIA -->
+            <section id="agenda-semanal" class="mb-5" aria-labelledby="agenda-heading">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+                    <div>
+                        <h2 id="agenda-heading" class="h3 fw-bold mb-1">Agenda de Refeições na Semana</h2>
+                        <p class="small text-secondary-slate mb-0">
+                            Clique em qualquer célula para substituir a refeição. O dia atual fica destacado na tabela.
+                        </p>
+                    </div>
+
+                    <!-- 9) DROPDOWN DE FILTRO DE DIA -->
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="clear-day-filter-btn">
+                            Ver semana toda
+                        </button>
+                        <div class="dropdown">
+                            <button class="btn btn-white-filter btn-sm dropdown-toggle fw-bold" type="button" id="dayFilterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                Exibir: <span id="selected-day-label">Semana Completa</span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end cronofit-dropdown-light" aria-labelledby="dayFilterDropdown">
+                                <li><button class="dropdown-item day-filter-item active" type="button" data-day="all">Semana Completa (Seg–Dom)</button></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><button class="dropdown-item day-filter-item" type="button" data-day="Seg">Segunda-feira</button></li>
+                                <li><button class="dropdown-item day-filter-item" type="button" data-day="Ter">Terça-feira</button></li>
+                                <li><button class="dropdown-item day-filter-item" type="button" data-day="Qua">Quarta-feira</button></li>
+                                <li><button class="dropdown-item day-filter-item" type="button" data-day="Qui">Quinta-feira</button></li>
+                                <li><button class="dropdown-item day-filter-item" type="button" data-day="Sex">Sexta-feira</button></li>
+                                <li><button class="dropdown-item day-filter-item" type="button" data-day="Sáb">Sábado</button></li>
+                                <li><button class="dropdown-item day-filter-item" type="button" data-day="Dom">Domingo</button></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="surface-panel overflow-hidden">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0 schedule-table" id="weekly-schedule-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col" class="time-col">Horário</th>
+                                    <th scope="col" data-day-col="Seg">Seg</th>
+                                    <th scope="col" data-day-col="Ter">Ter</th>
+                                    <th scope="col" data-day-col="Qua">Qua</th>
+                                    <th scope="col" data-day-col="Qui">Qui</th>
+                                    <th scope="col" data-day-col="Sex">Sex</th>
+                                    <th scope="col" data-day-col="Sáb">Sáb</th>
+                                    <th scope="col" data-day-col="Dom">Dom</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedule-tbody">
+                                <!-- Preenchido via js/app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOCO 3: 5) CARDS DE RECEITAS PRÉ E PÓS-TREINO (3 CARTÕES) -->
+            <section id="receitas-treino" class="mb-2" aria-labelledby="cards-heading">
+                <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+                    <div>
+                        <h2 id="cards-heading" class="h3 fw-bold mb-1">Sugestões Pré e Pós-Treino</h2>
+                        <p class="small text-secondary-slate mb-0">Encaixe na agenda do CronoFit ou consulte o modo de preparo detalhado no FitChef.</p>
+                    </div>
+                    <a href="../guia-fitness/index.html#receitas" class="link-guide-more">
+                        Ver acervo completo no FitChef →
+                    </a>
+                </div>
+
+                <!-- 4) GRID SYSTEM DO BOOTSTRAP -->
+                <div class="row g-4 row-cols-1 row-cols-md-3">
+                    <!-- Card 1 -->
+                    <div class="col">
+                        <article class="card h-100 recipe-bs-card">
+                            <div class="position-relative card-img-frame">
+                                <img src="https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=700&q=80" class="card-img-top" alt="Panqueca Dourada de Aveia e Banana" loading="lazy">
+                                <span class="card-badge badge-blue">Pré-treino</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="macro-tag tabular-nums">580 kcal • 34g Prot</span>
+                                    <!-- 7) Tooltip -->
+                                    <button type="button" class="tooltip-chip" data-bs-toggle="tooltip"
+                                        title="Libera energia de forma constante por até 2 horas sem causar pico de sono.">
+                                        IG Médio ⓘ
+                                    </button>
+                                </div>
+                                <h3 class="card-title h5 fw-bold">Panqueca de Aveia &amp; Banana</h3>
+                                <p class="card-text small text-secondary-slate flex-grow-1">
+                                    Aveia em flocos, ovos, banana madura e pasta de amendoim. Pronta em 10 min na frigideira.
+                                </p>
+                                <div class="d-flex gap-2 mt-2">
+                                    <button type="button" class="btn btn-primary btn-sm fw-bold flex-grow-1 add-to-slot-btn"
+                                        data-recipe="Panqueca de Aveia e Banana" data-slot-type="pre" data-bs-toggle="modal" data-bs-target="#customScheduleModal">
+                                        Usar no Pré-treino
+                                    </button>
+                                    <a href="../guia-fitness/index.html#pre-treino" class="btn btn-outline-dark btn-sm fw-semibold"
+                                        data-bs-toggle="tooltip" title="Abrir receita completa no FitChef">
+                                        FitChef ↗
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="col">
+                        <article class="card h-100 recipe-bs-card">
+                            <div class="position-relative card-img-frame">
+                                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80" class="card-img-top" alt="Bowl de Frango na Cúrcuma e Quinoa" loading="lazy">
+                                <span class="card-badge badge-navy">Pós-treino</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="macro-tag tabular-nums">365 kcal • 46g Prot</span>
+                                    <!-- 7) Tooltip -->
+                                    <button type="button" class="tooltip-chip" data-bs-toggle="tooltip"
+                                        title="Rico em leucina, aminoácido essencial que dispara a reparação das fibras musculares.">
+                                        Alta Leucina ⓘ
+                                    </button>
+                                </div>
+                                <h3 class="card-title h5 fw-bold">Bowl de Frango &amp; Quinoa</h3>
+                                <p class="card-text small text-secondary-slate flex-grow-1">
+                                    Peito de frango suculento na cúrcuma com quinoa soltinha e brócolis no vapor em 18 min.
+                                </p>
+                                <div class="d-flex gap-2 mt-2">
+                                    <button type="button" class="btn btn-primary btn-sm fw-bold flex-grow-1 add-to-slot-btn"
+                                        data-recipe="Bowl de Frango e Quinoa" data-slot-type="post" data-bs-toggle="modal" data-bs-target="#customScheduleModal">
+                                        Usar no Pós-treino
+                                    </button>
+                                    <a href="../guia-fitness/index.html#pos-treino" class="btn btn-outline-dark btn-sm fw-semibold"
+                                        data-bs-toggle="tooltip" title="Abrir receita completa no FitChef">
+                                        FitChef ↗
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="col">
+                        <article class="card h-100 recipe-bs-card">
+                            <div class="position-relative card-img-frame">
+                                <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=80" class="card-img-top" alt="Crepioca Tostada de Ricota e Espinafre" loading="lazy">
+                                <span class="card-badge badge-blue">Pré-treino Leve</span>
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="macro-tag tabular-nums">290 kcal • 24g Prot</span>
+                                    <!-- 7) Tooltip -->
+                                    <button type="button" class="tooltip-chip" data-bs-toggle="tooltip"
+                                        title="Baixa gordura e fácil digestão (~35 min), ideal para quem treina cedo sem estômago pesado.">
+                                        Digestão Rápida ⓘ
+                                    </button>
+                                </div>
+                                <h3 class="card-title h5 fw-bold">Crepioca de Ricota &amp; Espinafre</h3>
+                                <p class="card-text small text-secondary-slate flex-grow-1">
+                                    Goma de tapioca com ovos e recheio cremoso leve. Excelente para treinos matinais ou definição.
+                                </p>
+                                <div class="d-flex gap-2 mt-2">
+                                    <button type="button" class="btn btn-primary btn-sm fw-bold flex-grow-1 add-to-slot-btn"
+                                        data-recipe="Crepioca de Ricota e Espinafre" data-slot-type="pre" data-bs-toggle="modal" data-bs-target="#customScheduleModal">
+                                        Usar no Pré-treino
+                                    </button>
+                                    <a href="../guia-fitness/index.html#receitas" class="btn btn-outline-dark btn-sm fw-semibold"
+                                        data-bs-toggle="tooltip" title="Abrir receita completa no FitChef">
+                                        FitChef ↗
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- RODAPÉ COM LIGAÇÃO AO ECOSSISTEMA FITCHEF -->
+        <footer class="cronofit-footer px-4 px-lg-5 py-4 mt-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <img src="assets/logo.svg" width="32" height="32" alt="Logo CronoFit">
+                    <div>
+                        <div class="fw-bold text-white">CronoFit — Planejamento Nutricional de Treino</div>
+                        <div class="small footer-muted">© 2026 Projeto independente integrado ao FitChef</div>
+                    </div>
+                </div>
+                <div class="d-flex flex-wrap gap-3 align-items-center">
+                    <a href="../guia-fitness/index.html" class="footer-nav-link">Receitas</a>
+                    <a href="index.html" class="footer-nav-link" aria-current="page">Agenda</a>
+                    <a href="../fitmap-site/index.html" class="footer-nav-link">Mapa</a>
+                    <a href="../site_caua/index.html" class="footer-nav-link">Treinos</a>
+                    <a href="../calistenia/index.html" class="footer-nav-link">Calistenia</a>
+                    <a href="../alongamentos/index.html" class="footer-nav-link">Alongamentos</a>
+                    <a href="../login.html" class="footer-nav-link link-autenticacao">Entrar</a>
+                    <span class="small footer-muted">Villeneive Dias de Andrade · 2º P</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 6) JANELA MODAL ACIONADA POR BOTÃO -->
+    <div class="modal fade" id="customScheduleModal" tabindex="-1" aria-labelledby="customScheduleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content cronofit-modal">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-bold" id="customScheduleModalLabel">Ajustar Horário ou Refeição</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar janela"></button>
+                </div>
+                <form id="schedule-customizer-form" novalidate>
+                    <div class="modal-body vstack gap-3">
+                        <div>
+                            <label for="modal-training-time" class="form-label small fw-bold">A que horas você treina?</label>
+                            <select id="modal-training-time" class="form-select">
+                                <option value="07:00">07:00 — Treino da Manhã (Pré 06:00 • Pós 08:30)</option>
+                                <option value="12:00">12:00 — Treino do Almoço (Pré 10:30 • Pós 13:30)</option>
+                                <option value="18:30" selected>18:30 — Fim da Tarde (Pré 17:00 • Pós 20:00)</option>
+                                <option value="20:00">20:00 — Treino Noturno (Pré 18:30 • Pós 21:30)</option>
+                            </select>
+                        </div>
+
+                        <hr class="my-1 text-secondary opacity-25">
+
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label for="modal-day-select" class="form-label small fw-bold">Dia da semana</label>
+                                <select id="modal-day-select" class="form-select">
+                                    <option value="Seg">Segunda-feira</option>
+                                    <option value="Ter">Terça-feira</option>
+                                    <option value="Qua">Quarta-feira</option>
+                                    <option value="Qui">Quinta-feira</option>
+                                    <option value="Sex">Sexta-feira</option>
+                                    <option value="Sáb">Sábado</option>
+                                    <option value="Dom">Domingo</option>
+                                </select>
+                            </div>
+                            <div class="col-6">
+                                <label for="modal-slot-select" class="form-label small fw-bold">Refeição do dia</label>
+                                <select id="modal-slot-select" class="form-select">
+                                    <option value="morning">Manhã</option>
+                                    <option value="lunch">Almoço</option>
+                                    <option value="pre" selected>Pré-treino</option>
+                                    <option value="post">Pós-treino</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="modal-recipe-input" class="form-label small fw-bold">Prato escolhido *</label>
+                            <input type="text" id="modal-recipe-input" class="form-control" placeholder="Digite ou escolha uma sugestão abaixo..." required>
+                            <div class="invalid-feedback" id="modal-recipe-error">
+                                Informe o nome de uma refeição antes de salvar (ou escolha uma sugestão abaixo).
+                            </div>
+
+                            <div class="d-flex flex-wrap gap-1 mt-2" aria-label="Sugestões rápidas do FitChef">
+                                <button type="button" class="quick-pick-chip" data-pick="Panqueca de Aveia e Banana">Panqueca de Aveia</button>
+                                <button type="button" class="quick-pick-chip" data-pick="Bowl de Frango e Quinoa">Bowl de Frango</button>
+                                <button type="button" class="quick-pick-chip" data-pick="Crepioca de Ricota e Espinafre">Crepioca de Ricota</button>
+                                <button type="button" class="quick-pick-chip" data-pick="Escondidinho de Batata-Doce">Escondidinho</button>
+                                <button type="button" class="quick-pick-chip" data-pick="Smoothie de Açaí e Castanhas">Smoothie de Açaí</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary btn-sm fw-semibold" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary btn-sm fw-bold px-3">Salvar no CronoFit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback imediato Toast -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div id="statusToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+            <div class="d-flex">
+                <div class="toast-body fw-semibold small" id="statusToastMsg">
+                    Cronograma atualizado com sucesso.
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fechar aviso"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Banner de propaganda flutuante padronizado (Max Titanium) -->
+    <iframe id="iframe-propaganda" class="iframe-propaganda-padrao" src="../propaganda/Propaganda_JQuery.html" title="Propaganda Max Titanium"></iframe>
+
+    <!-- Bootstrap 5 local + Menu Sanduíche Unificado + JS CronoFit -->
+    <script src="../bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../menu/drawer.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

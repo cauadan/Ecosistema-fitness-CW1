@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1200" y2="480" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="50%" stop-color="#111E33"/>
+      <stop offset="100%" stop-color="#0B1220"/>
+    </linearGradient>
+    <radialGradient id="glow3" cx="74%" cy="42%" r="48%">
+      <stop offset="0%" stop-color="#0076FF" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0076FF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="480" fill="url(#bg3)"/>
+  <rect width="1200" height="480" fill="url(#glow3)"/>
+  <g stroke="#2E3A4A" stroke-opacity="0.4" stroke-width="1">
+    <path d="M0 120H1200M0 240H1200M0 360H1200"/>
+    <path d="M240 0V480M480 0V480M720 0V480M960 0V480"/>
+  </g>
+  <!-- Colchonete -->
+  <rect x="640" y="346" width="400" height="16" rx="8" fill="#2E3A4A"/>
+  <!-- Silhueta estilizada: avanço para flexores do quadril -->
+  <circle cx="825" cy="140" r="22" fill="#F3F6FB"/>
+  <path d="M825 166V255" stroke="#F3F6FB" stroke-width="15" stroke-linecap="round"/>
+  <path d="M825 182L785 110" stroke="#0076FF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M825 255L915 262L925 344" stroke="#F3F6FB" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M825 255L755 336L695 342" stroke="#0076FF" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="825" cy="255" r="34" stroke="#0076FF" stroke-opacity="0.45" stroke-width="3" stroke-dasharray="6 6"/>
+</svg>

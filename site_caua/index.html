@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymTrack - Gestor de Treinos</title>
+    <link rel="icon" href="assets/img/Logo_GymTrack-removebg-preview.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="../menu/drawer.css" />
+  </head>
+  <body>
+    <!-- MENU SANDUÍCHE UNIFICADO -->
+    <div class="gaveta" id="gaveta" aria-hidden="true">
+      <div class="gaveta-fundo" id="gaveta-fundo"></div>
+      <div class="gaveta-rolagem">
+        <nav
+          class="gaveta-folha"
+          tabindex="-1"
+          aria-label="Menu principal GymTrack"
+        >
+          <div class="gaveta-cabecalho">
+            <div>
+              <span class="gaveta-sobretitulo">Portal Integrado CW1</span>
+              <span class="gaveta-titulo">GymTrack</span>
+            </div>
+            <button
+              type="button"
+              id="gaveta-botao-x"
+              class="gaveta-fechar"
+              aria-label="Fechar menu"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="gaveta-secao">
+            <span class="gaveta-secao-titulo">Navegação Interna</span>
+            <ul class="gaveta-lista-navegacao">
+              <li><a href="#hoje">Treino de Hoje</a></li>
+              <li><a href="#rotinas">Minhas Rotinas</a></li>
+              <li><a href="#exercicios">Registro de Séries</a></li>
+              <li><a href="#video">Vídeo de Apoio</a></li>
+              <li><a href="#sobre">Sobre o GymTrack</a></li>
+              <li><a href="#nova-rotina">Criar Nova Rotina</a></li>
+            </ul>
+          </div>
+
+          <hr class="gaveta-divisor" />
+
+          <div class="gaveta-secao">
+            <span class="gaveta-secao-titulo">Projetos da Rede</span>
+            <ul class="gaveta-lista-navegacao">
+              <li>
+                <a href="index.html" aria-current="page">
+                  <span>Treinos (GymTrack)</span>
+                  <span class="gaveta-selo">Atual</span>
+                </a>
+              </li>
+              <li><a href="../calistenia/index.html">Calistenia</a></li>
+              <li>
+                <a href="../guia-fitness/index.html">Receitas (FitChef)</a>
+              </li>
+              <li>
+                <a href="../cronofit/index.html">Agenda (CronoFit)</a>
+              </li>
+              <li><a href="../fitmap-site/index.html">Mapa (FitMap)</a></li>
+              <li><a href="../alongamentos/index.html">Alongamentos (FitStretch)</a></li>
+            </ul>
+          </div>
+
+          <div class="gaveta-item-conta">
+            <a href="../login.html" class="gaveta-link-conta link-autenticacao"
+              >Entrar</a
+            >
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- CABEÇALHO -->
+    <header class="cabecalho">
+      <div class="conteiner conteudo-cabecalho">
+        <div class="topo-esquerda">
+          <button
+            id="gaveta-abrir"
+            class="botao-menu-sanduiche"
+            type="button"
+            aria-label="Abrir menu de navegação"
+            aria-expanded="false"
+            aria-controls="gaveta"
+          >
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+          </button>
+          <a href="index.html" class="logo logo-link">Gym<span>Track</span></a>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="conteiner">
+      <!-- Seção de Treino do Dia -->
+      <section id="hoje" class="secao-destaque">
+        <div class="cartao-destaque">
+          <div class="info-destaque">
+            <span class="selo">Hoje</span>
+            <h2>Treino A: Peito, Tríceps e Ombro</h2>
+            <p>4 exercícios planejados • Estimativa: 55 min</p>
+          </div>
+          <div class="botao-div" id="botao-iniciar" role="button" tabindex="0">
+            Iniciar Treino
+          </div>
+        </div>
+      </section>
+
+      <!-- Fichas de Treino -->
+      <section id="rotinas" class="secao">
+        <h3 class="titulo-secao">Minhas Rotinas</h3>
+        <div class="grade-rotinas">
+          <article class="cartao-rotina">
+            <h4>Push (Empurrar)</h4>
+            <p>Peito, Tríceps e Deltoide anterior</p>
+            <span class="etiqueta">Segunda / Quinta</span>
+          </article>
+
+          <article class="cartao-rotina">
+            <h4>Pull (Puxar)</h4>
+            <p>Costas, Bíceps e Deltoide posterior</p>
+            <span class="etiqueta">Terça / Sexta</span>
+          </article>
+
+          <article class="cartao-rotina">
+            <h4>Legs (Pernas)</h4>
+            <p>Quadríceps, Isquiotibiais e Panturrilha</p>
+            <span class="etiqueta">Quarta / Sábado</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- Registro de Séries -->
+      <section id="exercicios" class="secao">
+        <h3 class="titulo-secao">Registro do Treino</h3>
+        <div class="cartao-exercicio">
+          <div class="cabecalho-exercicio">
+            <div>
+              <h4>Supino Reto com Barra</h4>
+              <span class="grupo-muscular">Peitoral Maior</span>
+            </div>
+            <span class="etiqueta-status">Ativo</span>
+          </div>
+
+          <div class="conteiner-tabela">
+            <table class="tabela-series">
+              <thead>
+                <tr>
+                  <th>Série</th>
+                  <th>Carga (kg)</th>
+                  <th>Reps</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td>60</td>
+                  <td>12</td>
+                  <td><span class="status-concluido">Concluído</span></td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td>70</td>
+                  <td>10</td>
+                  <td><span class="status-concluido">Concluído</span></td>
+                </tr>
+                <tr>
+                  <td>3</td>
+                  <td>80</td>
+                  <td>8</td>
+                  <td><span class="status-pendente">Pendente</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- Vídeo de apoio iframe do YouTube -->
+      <section id="video" class="secao">
+        <h3 class="titulo-secao">Vídeo de Apoio</h3>
+        <div class="video-responsivo">
+          <iframe
+            src="https://www.youtube.com/embed/zZlU9VJPVfY"
+            title="Vídeo de apoio do GymTrack"
+            allow="
+              accelerometer;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+            "
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </section>
+
+      <section id="sobre" class="secao secao-sobre">
+        <img
+          class="logo-flutuante"
+          src="assets/img/Logo_GymTrack-removebg-preview.svg"
+          alt="Logotipo do GymTrack"
+        />
+        <h3 class="titulo-secao">Por que registrar seus treinos?</h3>
+        <p>
+          Anotar a <strong>carga</strong> e as <em>repetições</em> de cada série
+          permite acompanhar a evolução e aplicar a sobrecarga progressiva. As
+          diretrizes da
+          <a
+            class="link-texto"
+            href="https://www.who.int/news-room/fact-sheets/detail/physical-activity"
+            target="_blank"
+            rel="noopener"
+            >Organização Mundial da Saúde</a
+          >
+          recomendam ao menos dois dias por semana de atividades de
+          fortalecimento muscular para adultos.
+        </p>
+      </section>
+
+      <section id="nova-rotina" class="secao-formulario">
+        <form
+          class="formulario-treino"
+          id="formulario-rotina"
+          name="rotina"
+          action="#"
+          method="POST"
+        >
+          <div class="cabecalho-formulario">
+            <h3 class="titulo-formulario">Criar Nova Rotina</h3>
+            <p class="subtitulo-formulario">
+              Defina a estrutura básica do seu treino para a semana.
+            </p>
+          </div>
+
+          <!-- Nome do treino -->
+          <div class="grupo-formulario">
+            <label for="nome-treino">Nome do Treino</label>
+            <input
+              type="text"
+              id="nome-treino"
+              name="nome_treino"
+              placeholder="Ex: Treino A - Superior Foco Peito"
+              required
+            />
+          </div>
+
+          <!-- Foco e Duração -->
+          <div class="linha-formulario">
+            <div class="grupo-formulario">
+              <label for="foco-muscular">Foco Principal</label>
+              <div class="envoltura-selecao">
+                <select id="foco-muscular" name="foco_muscular" required>
+                  <option value="" disabled selected>Selecione um foco</option>
+                  <option value="push">Push (Peito, Ombro, Tríceps)</option>
+                  <option value="pull">Pull (Costas, Bíceps)</option>
+                  <option value="legs">Legs (Inferiores)</option>
+                  <option value="upper">Superior Geral</option>
+                  <option value="core">Core &amp; Abdômen</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grupo-formulario">
+              <label for="duracao">Duração Média (min)</label>
+              <input
+                type="number"
+                id="duracao"
+                name="duracao"
+                placeholder="Ex: 60"
+                min="10"
+                max="180"
+              />
+            </div>
+          </div>
+
+          <!-- Dias da semana -->
+          <div class="grupo-formulario">
+            <label>Dia Preferencial</label>
+            <div class="seletor-dias">
+              <label class="chip-dia">
+                <input type="radio" name="dia_semana" value="seg" />
+                <span>Seg</span>
+              </label>
+              <label class="chip-dia">
+                <input type="radio" name="dia_semana" value="ter" />
+                <span>Ter</span>
+              </label>
+              <label class="chip-dia">
+                <input type="radio" name="dia_semana" value="qua" />
+                <span>Qua</span>
+              </label>
+              <label class="chip-dia">
+                <input type="radio" name="dia_semana" value="qui" />
+                <span>Qui</span>
+              </label>
+              <label class="chip-dia">
+                <input type="radio" name="dia_semana" value="sex" />
+                <span>Sex</span>
+              </label>
+              <label class="chip-dia">
+                <input type="radio" name="dia_semana" value="sab" />
+                <span>Sáb</span>
+              </label>
+            </div>
+          </div>
+
+          <p
+            class="mensagem-sucesso"
+            id="feedback-rotina"
+            aria-live="polite"
+            hidden
+          ></p>
+
+          <!-- Botões de ação -->
+          <div class="acoes-formulario">
+            <button
+              type="button"
+              id="botao-cancelar"
+              class="botao botao-secundario"
+            >
+              Cancelar
+            </button>
+            <button type="submit" class="botao botao-primario">
+              Salvar Rotina
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="rodape">
+      <div class="conteiner conteudo-rodape">
+        <p>
+          &copy; 2026 GymTrack. Desenvolvido para Construção de Páginas Web.
+        </p>
+        <div class="links-rodape">
+          <a href="../guia-fitness/index.html">Receitas</a>
+          <a href="../cronofit/index.html">Agenda</a>
+          <a href="../fitmap-site/index.html">Mapa</a>
+          <a href="index.html" aria-current="page">Treinos</a>
+          <a href="../calistenia/index.html">Calistenia</a>
+          <a href="../alongamentos/index.html">Alongamentos</a>
+          <a href="../login.html" class="link-autenticacao">Entrar</a>
+        </div>
+        <p class="creditos">Cauã Danilo Domingos Farrapo · 2º P</p>
+      </div>
+    </footer>
+
+    <!-- PROPAGANDA INCORPORADA VIA IFRAME -->
+    <iframe
+      id="iframe-propaganda"
+      class="iframe-propaganda-padrao"
+      src="../propaganda/Propaganda_JQuery.html"
+      title="Propaganda Max Titanium"
+    ></iframe>
+
+    <script src="../menu/drawer.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

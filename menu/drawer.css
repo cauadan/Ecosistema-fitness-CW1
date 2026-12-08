@@ -1,0 +1,332 @@
+/* Botão de menu sanduíche (3 barras que viram um X com transição suave) */
+.botao-menu-sanduiche {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px;
+  height: 40px;
+  padding: 0;
+  background-color: rgba(46, 58, 74, 0.55);
+  border: 1px solid rgba(168, 180, 200, 0.25);
+  border-radius: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  z-index: 1001;
+}
+
+.botao-menu-sanduiche:hover {
+  background-color: #2e3a4a;
+  border-color: #0076ff;
+}
+
+.botao-menu-sanduiche:focus-visible {
+  outline: 2px solid #0076ff;
+  outline-offset: 2px;
+}
+
+.botao-menu-sanduiche .barra-sanduiche {
+  display: block;
+  width: 20px;
+  height: 2px;
+  background-color: #f3f6fb;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+.botao-menu-sanduiche[aria-expanded="true"] .barra-sanduiche:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.botao-menu-sanduiche[aria-expanded="true"] .barra-sanduiche:nth-child(2) {
+  opacity: 0;
+}
+
+.botao-menu-sanduiche[aria-expanded="true"] .barra-sanduiche:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Gaveta (camada que cobre a tela inteira) */
+.gaveta,
+.gaveta-unificada {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 999999;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0.25s ease;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.gaveta.aberta,
+.gaveta-unificada.aberta {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Fundo escuro com desfoque que fecha a gaveta ao clicar */
+.gaveta-fundo,
+.gaveta-fundo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(5, 8, 17, 0.72);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.gaveta.aberta .gaveta-fundo,
+.gaveta.aberta .gaveta-fundo,
+.gaveta-unificada.aberta .gaveta-fundo,
+.gaveta-unificada.aberta .gaveta-fundo {
+  opacity: 1;
+}
+
+/* Envoltório de rolagem da folha */
+.gaveta-rolagem,
+.drawer-scroller {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Folha / Painel deslizante do menu */
+.gaveta-folha,
+.gaveta-painel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(22rem, 86vw);
+  height: 100%;
+  background: #0b1220;
+  color: #f3f6fb;
+  border-right: 1px solid rgba(168, 180, 200, 0.22);
+  box-shadow: 18px 0 45px rgba(0, 0, 0, 0.65);
+  transform: translateX(-100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 1.35rem 1.25rem;
+  font-family: "Manrope", "DM Sans", system-ui, -apple-system, sans-serif;
+  outline: none;
+  pointer-events: auto;
+  z-index: 2;
+  scrollbar-width: thin;
+  scrollbar-color: #2e3a4a transparent;
+}
+
+.gaveta.aberta .gaveta-folha,
+.gaveta.aberta .gaveta-painel,
+.gaveta-unificada.aberta .gaveta-folha,
+.gaveta-unificada.aberta .gaveta-painel {
+  transform: translateX(0);
+}
+
+/* Cabeçalho da Gaveta */
+.gaveta-cabecalho,
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid rgba(168, 180, 200, 0.18);
+}
+
+.gaveta-sobretitulo,
+.drawer-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #0076ff;
+  line-height: 1.3;
+}
+
+.gaveta-titulo,
+.drawer-title {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #f3f6fb;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.gaveta-fechar,
+.gaveta-botao-fechar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 180, 200, 0.22);
+  background: rgba(46, 58, 74, 0.55);
+  color: #f3f6fb;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.gaveta-fechar:hover,
+.gaveta-botao-fechar:hover {
+  background: #d9141e;
+  border-color: #d9141e;
+  color: #ffffff;
+}
+
+.gaveta-fechar:focus-visible,
+.gaveta-botao-fechar:focus-visible {
+  outline: 2px solid #0076ff;
+  outline-offset: 2px;
+}
+
+/* Blocos Semânticos */
+.gaveta-secao {
+  margin-bottom: 1.25rem;
+}
+
+.gaveta-secao-titulo {
+  display: block;
+  padding: 0 0.5rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #a8b4c8;
+}
+
+.gaveta-lista-navegacao {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.gaveta-lista-navegacao a,
+.gaveta-lista-navegacao a:visited,
+.gaveta-lista-navegacao button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.58rem 0.75rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #e2e8f0 !important;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.gaveta-lista-navegacao a:hover,
+.gaveta-lista-navegacao button:hover {
+  background: rgba(46, 58, 74, 0.65);
+  color: #ffffff !important;
+}
+
+.gaveta-lista-navegacao a:focus-visible,
+.gaveta-lista-navegacao button:focus-visible {
+  outline: 2px solid #0076ff;
+  outline-offset: -2px;
+}
+
+.gaveta-lista-navegacao a[aria-current="page"],
+.gaveta-lista-navegacao a[aria-current="page"]:visited {
+  background: rgba(0, 118, 255, 0.16);
+  border-color: rgba(0, 118, 255, 0.45);
+  color: #ffffff !important;
+}
+
+.gaveta-selo {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
+  background: #0076ff;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.gaveta-divisor {
+  border: 0;
+  border-top: 1px solid rgba(168, 180, 200, 0.16);
+  margin: 0.35rem 0 1.1rem;
+}
+
+.gaveta-item-conta {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(168, 180, 200, 0.16);
+}
+
+.gaveta-link-conta,
+.gaveta-link-conta:visited {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.68rem 0.9rem;
+  border-radius: 10px;
+  background: #0076ff;
+  color: #ffffff !important;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: filter 0.2s ease;
+}
+
+.gaveta-link-conta:hover {
+  filter: brightness(1.12);
+}
+
+/* Propaganda */
+.iframe-propaganda-padrao {
+  position: fixed;
+  bottom: 18px;
+  right: 12px;
+  width: 232px;
+  height: 268px;
+  border: 0;
+  z-index: 950;
+  background: transparent;
+  color-scheme: light;
+}
+
+.iframe-propaganda-padrao[hidden] {
+  display: none !important;
+}

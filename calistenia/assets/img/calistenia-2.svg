@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="1200" height="460">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="55%" stop-color="#13263a"/>
+      <stop offset="100%" stop-color="#0d1b2c"/>
+    </linearGradient>
+    <radialGradient id="glow2" cx="0.65" cy="0.35" r="0.46">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid2" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#a8b4c8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="460" fill="url(#bg2)"/>
+  <rect width="1200" height="460" fill="url(#grid2)"/>
+  <rect width="1200" height="460" fill="url(#glow2)"/>
+  <!-- Estrutura de Barra Fixa -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <line x1="620" y1="290" x2="620" y2="75" stroke="#475569" stroke-width="12"/>
+    <line x1="980" y1="290" x2="980" y2="75" stroke="#475569" stroke-width="12"/>
+    <line x1="590" y1="75" x2="1010" y2="75" stroke="#34d399" stroke-width="10"/>
+    <!-- Atleta na barra -->
+    <circle cx="800" cy="135" r="22" fill="#34d399" stroke="#f3f6fb" stroke-width="5"/>
+    <path d="M 755 75 L 775 125 L 800 165 L 825 125 L 845 75" stroke="#f3f6fb" stroke-width="9"/>
+    <path d="M 800 165 L 800 225 L 775 275" stroke="#f3f6fb" stroke-width="10"/>
+    <path d="M 800 225 L 825 275" stroke="#0076ff" stroke-width="10"/>
+  </g>
+  <g transform="translate(120, 100)">
+    <polygon points="0,70 40,20 90,45 140,0 190,30" fill="none" stroke="#34d399" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="0" cy="70" r="6" fill="#0076ff"/>
+    <circle cx="40" cy="20" r="6" fill="#0076ff"/>
+    <circle cx="90" cy="45" r="6" fill="#0076ff"/>
+    <circle cx="140" cy="0" r="6" fill="#34d399"/>
+    <circle cx="190" cy="30" r="6" fill="#34d399"/>
+  </g>
+</svg>

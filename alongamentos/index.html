@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitStretch</title>
+  <meta name="description"
+    content="Guia interativo de alongamentos, mobilidade articular e rotinas guiadas com cronômetro para pré-treino, pós-treino e alívio de tensões.">
+
+  <!-- Ícones, fontes e Bootstrap 5 local -->
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="../bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../menu/drawer.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Menu Sanduíche Unificado -->
+  <div class="gaveta" id="gaveta" aria-hidden="true">
+    <div class="gaveta-fundo" id="gaveta-fundo"></div>
+    <div class="gaveta-rolagem">
+      <nav class="gaveta-folha" tabindex="-1" aria-label="Menu principal FitStretch">
+        <div class="gaveta-cabecalho">
+          <div>
+            <span class="gaveta-sobretitulo">Portal Integrado CW1</span>
+            <span class="gaveta-titulo">FitStretch</span>
+          </div>
+          <button type="button" id="gaveta-botao-x" class="gaveta-fechar" aria-label="Fechar menu">✕</button>
+        </div>
+
+        <div class="gaveta-secao">
+          <span class="gaveta-secao-titulo">Navegação Interna</span>
+          <ul class="gaveta-lista-navegacao">
+            <li><a href="#topo">Início e Resumo</a></li>
+            <li><a href="#carrossel-foco">Focos de Mobilidade</a></li>
+            <li><a href="#progresso">Progresso por Região</a></li>
+            <li><a href="#rotinas-rapidas">Rotinas Guiadas</a></li>
+            <li><a href="#cronometro">Cronômetro Interativo</a></li>
+            <li><a href="#catalogo">Biblioteca de Alongamentos</a></li>
+            <li><a href="#guia-seguranca">Respiração e Segurança</a></li>
+          </ul>
+        </div>
+
+        <hr class="gaveta-divisor">
+
+        <div class="gaveta-secao">
+          <span class="gaveta-secao-titulo">Projetos da Rede</span>
+          <ul class="gaveta-lista-navegacao">
+            <li><a href="../site_caua/index.html">Treinos (GymTrack)</a></li>
+            <li><a href="../calistenia/index.html">Calistenia</a></li>
+            <li><a href="../guia-fitness/index.html">Receitas (FitChef)</a></li>
+            <li><a href="../cronofit/index.html">Agenda (CronoFit)</a></li>
+            <li><a href="../fitmap-site/index.html">Mapa (FitMap)</a></li>
+            <li>
+              <a href="index.html" aria-current="page">
+                <span>Alongamentos (FitStretch)</span>
+                <span class="gaveta-selo">Atual</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="gaveta-item-conta">
+          <a href="../login.html" class="gaveta-link-conta link-autenticacao" onclick="gerenciarConta(event)">Entrar</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 3) NAVBAR BOOTSTRAP + BUTTON GROUP + DROPDOWN -->
+  <header id="topo" class="cabecalho-site sticky-top">
+    <nav class="navbar navbar-dark py-2" aria-label="Barra de navegação Alongamentos">
+      <div class="container">
+        <div class="d-flex align-items-center gap-2">
+          <button id="gaveta-abrir" class="botao-menu-sanduiche" type="button" aria-label="Abrir menu de navegação"
+            aria-expanded="false" aria-controls="gaveta" data-bs-toggle="tooltip" data-bs-placement="bottom"
+            data-bs-title="Abrir menu completo do portal">
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+            <span class="barra-sanduiche" aria-hidden="true"></span>
+          </button>
+
+          <a href="index.html" class="navbar-brand marca m-0 p-0" aria-label="Início FitStretch">
+            <img src="assets/favicon.svg" alt="Logo do FitStretch">
+            <span>FitStretch</span>
+          </a>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <div class="indicador-progresso d-none d-lg-inline-flex" data-bs-toggle="tooltip" data-bs-placement="bottom"
+            data-bs-title="Total de alongamentos concluídos hoje">
+            <i class="ri-checkbox-circle-line"></i>
+            <span id="contador-concluidos">0 / 9 concluídos</span>
+          </div>
+
+          <!-- Button Group do Bootstrap com Dropdown integrado -->
+          <div class="btn-group btn-group-sm grupo-botoes-nav" role="group" aria-label="Atalhos da página">
+            <a href="#rotinas-rapidas" class="btn">Rotinas</a>
+            <a href="#cronometro" class="btn">Timer</a>
+            <a href="#catalogo" class="btn">Biblioteca</a>
+            <div class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                Mais
+              </button>
+              <ul class="dropdown-menu dropdown-menu-end menu-dropdown-fitmap">
+                <li><a class="dropdown-item" href="#carrossel-foco"><i class="ri-slideshow-3-line me-1"></i> Focos de Mobilidade</a></li>
+                <li><a class="dropdown-item" href="#progresso"><i class="ri-bar-chart-horizontal-line me-1"></i> Progresso por Região</a></li>
+                <li><a class="dropdown-item" href="#guia-seguranca"><i class="ri-shield-check-line me-1"></i> Guia de Segurança</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Conteúdo principal usando Grid System do Bootstrap -->
+  <main class="container py-4 conteudo-principal">
+
+    <!-- 1) HERO / DESTAQUE (Grid System: row / col) -->
+    <section class="hero-card p-4" aria-labelledby="titulo-hero">
+      <div class="row align-items-center g-4">
+        <div class="col-12 col-lg-7 hero-texto">
+          <span class="badge-azul"><i class="ri-sparkling-line"></i> Guia de Mobilidade</span>
+          <h1 id="titulo-hero">Prepare o corpo, previna lesões e recupere mais rápido.</h1>
+          <p class="hero-descricao">
+            Explore alongamentos organizados por região muscular e momento do treino. Use o cronômetro guiado para
+            manter o tempo ideal em cada posição com respiração controlada.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn botao-primario" onclick="iniciarRotina('pre-treino', true)">
+              <i class="ri-play-fill"></i> Iniciar Pré-Treino (5 min)
+            </button>
+            <button type="button" class="btn botao-secundario" data-bs-toggle="modal" data-bs-target="#modalSerie">
+              <i class="ri-sliders-horizontal-line"></i> Montar Série Personalizada
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <div class="d-flex flex-column gap-3" aria-label="Resumo do guia">
+            <div class="metrica-item">
+              <span class="metrica-icone"><i class="ri-body-scan-line"></i></span>
+              <div>
+                <strong>9 movimentos</strong>
+                <span>Corpo inteiro coberto</span>
+              </div>
+            </div>
+            <div class="metrica-item">
+              <span class="metrica-icone"><i class="ri-heart-pulse-line"></i></span>
+              <div>
+                <strong>4 rotinas prontas</strong>
+                <span>Pré, pós, pausa e mobilidade</span>
+              </div>
+            </div>
+            <div class="metrica-item">
+              <span class="metrica-icone"><i class="ri-timer-flash-line"></i></span>
+              <div>
+                <strong>Timer guiado</strong>
+                <span>Com ritmo de respiração</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) CARROSSEL BOOTSTRAP COM COMANDOS DE NAVEGAÇÃO -->
+    <section id="carrossel-foco" class="secao" aria-labelledby="titulo-carrossel">
+      <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+        <div>
+          <h2 id="titulo-carrossel">Focos de Mobilidade</h2>
+          <p class="secao-subtitulo">Entenda os 3 pilares essenciais para evoluir sua flexibilidade sem lesões.</p>
+        </div>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Controles do carrossel">
+          <button type="button" class="btn btn-outline-light" id="btnCarouselPrev">◀ Anterior</button>
+          <button type="button" class="btn btn-outline-light" id="btnCarouselToggle" data-bs-toggle="tooltip"
+            data-bs-title="Pausar ou retomar a transição automática">Pausar</button>
+          <button type="button" class="btn btn-outline-light" id="btnCarouselNext">Próximo ▶</button>
+        </div>
+      </div>
+
+      <div id="carouselAlongamentos" class="carousel slide carrossel-fitmap" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#carouselAlongamentos" data-bs-slide-to="0" class="active"
+            aria-current="true" aria-label="Slide 1"></button>
+          <button type="button" data-bs-target="#carouselAlongamentos" data-bs-slide-to="1"
+            aria-label="Slide 2"></button>
+          <button type="button" data-bs-target="#carouselAlongamentos" data-bs-slide-to="2"
+            aria-label="Slide 3"></button>
+        </div>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img src="assets/img/alongamento-1.svg" class="d-block w-100" alt="Ilustração de abertura de ombros e respiração">
+            <div class="carousel-caption legenda-carrossel text-start">
+              <span class="badge-azul mb-2">Pescoço &amp; Ombros</span>
+              <h3 class="h4 mb-1">Abertura Torácica e Alívio Cervical</h3>
+              <p class="mb-0 small">Solte a tensão acumulada no trapézio e recupere a postura ideal antes ou depois do treino.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="assets/img/alongamento-2.svg" class="d-block w-100" alt="Ilustração de mobilidade da coluna Gato e Vaca">
+            <div class="carousel-caption legenda-carrossel text-start">
+              <span class="badge-azul mb-2">Coluna &amp; Lombar</span>
+              <h3 class="h4 mb-1">Mobilidade Vertebral Fluida</h3>
+              <p class="mb-0 small">Movimentos como Gato e Vaca sincronizados com a respiração lubrificam a coluna e protegem a lombar.</p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="assets/img/alongamento-3.svg" class="d-block w-100" alt="Ilustração de avanço para flexores do quadril">
+            <div class="carousel-caption legenda-carrossel text-start">
+              <span class="badge-azul mb-2">Quadril &amp; Pernas</span>
+              <h3 class="h4 mb-1">Amplitude de Quadril e Posteriores</h3>
+              <p class="mb-0 small">Libere os flexores do quadril e isquiotibiais para melhorar a profundidade do agachamento e a corrida.</p>
+            </div>
+          </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#carouselAlongamentos" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Anterior</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#carouselAlongamentos" data-bs-slide="next">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="visually-hidden">Próximo</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 8) PROGRESS BAR LABELS DO BOOTSTRAP -->
+    <section id="progresso" class="secao" aria-labelledby="titulo-progresso">
+      <div class="secao-cabecalho">
+        <div>
+          <h2 id="titulo-progresso">Progresso de Mobilidade</h2>
+          <p class="secao-subtitulo">Acompanhe sua meta diária e a cobertura de cada região do corpo.</p>
+        </div>
+      </div>
+
+      <div class="painel-progresso p-4">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-lg-5">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-semibold">Meta Diária de Alongamentos</span>
+              <span id="progresso-geral-badge" class="badge-azul">0 / 9 concluídos</span>
+            </div>
+            <div class="progress barra-progresso-fitmap mb-2" role="progressbar" aria-label="Progresso geral de alongamentos"
+              aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+              <div id="barra-progresso-geral" class="progress-bar progress-bar-striped progress-bar-animated bg-primary"
+                style="width: 0%;">0% concluído</div>
+            </div>
+            <p class="secao-subtitulo mb-0">
+              Conclua exercícios no cronômetro ou marque o ícone de check nos cartões abaixo para atualizar seu progresso.
+            </p>
+          </div>
+
+          <div class="col-12 col-lg-7">
+            <div class="row g-3">
+              <div class="col-12 col-sm-6">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="fw-semibold">Pescoço &amp; Ombros</span>
+                  <span id="label-prog-pescoco" class="text-secondary">0/2</span>
+                </div>
+                <div class="progress barra-progresso-fitmap" role="progressbar" aria-label="Progresso Pescoço e Ombros"
+                  aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div id="barra-pescoco" class="progress-bar bg-primary" style="width: 0%;">0% • Pescoço</div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="fw-semibold">Coluna &amp; Lombar</span>
+                  <span id="label-prog-coluna" class="text-secondary">0/2</span>
+                </div>
+                <div class="progress barra-progresso-fitmap" role="progressbar" aria-label="Progresso Coluna e Lombar"
+                  aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div id="barra-coluna" class="progress-bar bg-success" style="width: 0%;">0% • Coluna</div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="fw-semibold">Quadril &amp; Pernas</span>
+                  <span id="label-prog-pernas" class="text-secondary">0/3</span>
+                </div>
+                <div class="progress barra-progresso-fitmap" role="progressbar" aria-label="Progresso Quadril e Pernas"
+                  aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div id="barra-pernas" class="progress-bar bg-info text-dark" style="width: 0%;">0% • Pernas</div>
+                </div>
+              </div>
+
+              <div class="col-12 col-sm-6">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span class="fw-semibold">Braços &amp; Punhos</span>
+                  <span id="label-prog-bracos" class="text-secondary">0/2</span>
+                </div>
+                <div class="progress barra-progresso-fitmap" role="progressbar" aria-label="Progresso Braços e Punhos"
+                  aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                  <div id="barra-bracos" class="progress-bar bg-warning text-dark" style="width: 0%;">0% • Braços</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5) CARDS BOOTSTRAP: ROTINAS GUIADAS (Grid System: row / col) -->
+    <section id="rotinas-rapidas" class="secao" aria-labelledby="titulo-rotinas">
+      <div class="secao-cabecalho">
+        <div>
+          <h2 id="titulo-rotinas">Rotinas Guiadas</h2>
+          <p class="secao-subtitulo">Escolha uma sequência pronta para carregar direto no cronômetro.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="card h-100 cartao-rotina" data-rotina="pre-treino">
+            <div class="card-body d-flex flex-column">
+              <div class="rotina-topo">
+                <span class="tag-rotina dinamico"><i class="ri-flashlight-line"></i> Dinâmico</span>
+                <span class="duracao-rotina"><i class="ri-time-line"></i> ~5 min</span>
+              </div>
+              <h3 class="card-title">Aquecimento Pré-Treino</h3>
+              <p class="card-text">Ativa articulações, eleva a temperatura muscular e melhora a amplitude antes das cargas.</p>
+              <div class="rotina-rodape mt-auto">
+                <span class="rotina-qtd">4 exercícios</span>
+                <button type="button" class="botao-ghost" onclick="iniciarRotina('pre-treino', false)">
+                  Iniciar <i class="ri-arrow-right-line"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="card h-100 cartao-rotina" data-rotina="pos-treino">
+            <div class="card-body d-flex flex-column">
+              <div class="rotina-topo">
+                <span class="tag-rotina estatico"><i class="ri-leaf-line"></i> Estático</span>
+                <span class="duracao-rotina"><i class="ri-time-line"></i> ~6 min</span>
+              </div>
+              <h3 class="card-title">Descompressão Pós-Treino</h3>
+              <p class="card-text">Reduz a tensão acumulada nas pernas, peitoral e lombar para acelerar a recuperação.</p>
+              <div class="rotina-rodape mt-auto">
+                <span class="rotina-qtd">4 exercícios</span>
+                <button type="button" class="botao-ghost" onclick="iniciarRotina('pos-treino', false)">
+                  Iniciar <i class="ri-arrow-right-line"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="card h-100 cartao-rotina" data-rotina="pausa-trabalho">
+            <div class="card-body d-flex flex-column">
+              <div class="rotina-topo">
+                <span class="tag-rotina relaxamento"><i class="ri-mental-health-line"></i> Alívio</span>
+                <span class="duracao-rotina"><i class="ri-time-line"></i> ~4 min</span>
+              </div>
+              <h3 class="card-title">Pausa no Computador</h3>
+              <p class="card-text">Solta cervical, ombros, punhos e coluna torácica após horas sentado estudando ou trabalhando.</p>
+              <div class="rotina-rodape mt-auto">
+                <span class="rotina-qtd">4 exercícios</span>
+                <button type="button" class="botao-ghost" onclick="iniciarRotina('pausa-trabalho', false)">
+                  Iniciar <i class="ri-arrow-right-line"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+          <article class="card h-100 cartao-rotina" data-rotina="mobilidade-total">
+            <div class="card-body d-flex flex-column">
+              <div class="rotina-topo">
+                <span class="tag-rotina dinamico"><i class="ri-refresh-line"></i> Completo</span>
+                <span class="duracao-rotina"><i class="ri-time-line"></i> ~8 min</span>
+              </div>
+              <h3 class="card-title">Mobilidade Corpo Todo</h3>
+              <p class="card-text">Sequência equilibrada de quadris, posteriores, ombros e coluna para dias de descanso ativo.</p>
+              <div class="rotina-rodape mt-auto">
+                <span class="rotina-qtd">5 exercícios</span>
+                <button type="button" class="botao-ghost" onclick="iniciarRotina('mobilidade-total', false)">
+                  Iniciar <i class="ri-arrow-right-line"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRONÔMETRO INTERATIVO (Grid System + Tooltips) -->
+    <section id="cronometro" class="secao" aria-labelledby="titulo-timer">
+      <div class="painel-timer p-4">
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-lg-4 timer-coluna-relogio">
+            <div class="anel-progresso" role="timer" aria-live="off">
+              <svg viewBox="0 0 160 160" aria-hidden="true">
+                <circle class="anel-fundo" cx="80" cy="80" r="70"></circle>
+                <circle id="anel-ativo" class="anel-ativo" cx="80" cy="80" r="70"></circle>
+              </svg>
+              <div class="anel-centro">
+                <span id="timer-display" class="timer-tempo">00:30</span>
+                <span id="timer-etapa" class="timer-etapa">Pronto</span>
+              </div>
+            </div>
+
+            <div class="timer-controles">
+              <button type="button" id="btn-timer-anterior" class="botao-icone" data-bs-toggle="tooltip"
+                data-bs-title="Alongamento anterior" aria-label="Alongamento anterior" onclick="anteriorNaFila()">
+                <i class="ri-skip-back-fill"></i>
+              </button>
+              <button type="button" id="btn-timer-play" class="btn botao-primario" onclick="alternarTimer()">
+                <i class="ri-play-fill"></i> <span>Iniciar</span>
+              </button>
+              <button type="button" id="btn-timer-reset" class="botao-icone" data-bs-toggle="tooltip"
+                data-bs-title="Reiniciar tempo" aria-label="Reiniciar tempo" onclick="reiniciarTimer()">
+                <i class="ri-restart-line"></i>
+              </button>
+              <button type="button" id="btn-timer-proximo" class="botao-icone" data-bs-toggle="tooltip"
+                data-bs-title="Próximo alongamento" aria-label="Próximo alongamento" onclick="proximoNaFila()">
+                <i class="ri-skip-forward-fill"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-8 timer-coluna-info">
+            <div class="timer-cabecalho">
+              <span id="timer-rotina-badge" class="badge-azul">Sessão Livre</span>
+              <button type="button" id="btn-som" class="botao-som" onclick="alternarSom()" aria-pressed="true"
+                data-bs-toggle="tooltip" data-bs-title="Ativar ou desativar aviso sonoro ao concluir">
+                <i class="ri-volume-up-line"></i> Som ativo
+              </button>
+            </div>
+            <h2 id="titulo-timer">Alongamento Cervical Lateral</h2>
+            <p id="timer-instrucao" class="timer-instrucao">
+              Incline suavemente a cabeça em direção ao ombro, mantendo o ombro oposto relaxado. Inspire fundo pelo nariz
+              e expire soltando a tensão.
+            </p>
+
+            <div class="timer-respiracao">
+              <span class="pulso-respiracao" aria-hidden="true"></span>
+              <span id="texto-respiracao">Dica: respire de forma lenta e contínua (4s inspirar · 4s expirar)</span>
+            </div>
+
+            <div class="timer-ajustes">
+              <span class="rotulo-ajuste">Duração:</span>
+              <div class="chips-tempo" role="group" aria-label="Escolher duração do timer">
+                <button type="button" class="chip-tempo" data-segundos="20" onclick="definirTempoManual(20)">20s</button>
+                <button type="button" class="chip-tempo ativo" data-segundos="30"
+                  onclick="definirTempoManual(30)">30s</button>
+                <button type="button" class="chip-tempo" data-segundos="45" onclick="definirTempoManual(45)">45s</button>
+                <button type="button" class="chip-tempo" data-segundos="60" onclick="definirTempoManual(60)">60s</button>
+              </div>
+            </div>
+
+            <div id="fila-timer" class="fila-timer" aria-label="Fila da rotina atual"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4, 5, 9) BIBLIOTECA DE ALONGAMENTOS (Grid System + Cards + Dropdowns + Busca) -->
+    <section id="catalogo" class="secao" aria-labelledby="titulo-catalogo">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <h2 id="titulo-catalogo">Biblioteca de Alongamentos</h2>
+          <p id="contagem" class="contagem-texto">Mostrando 9 alongamentos</p>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <!-- Barra de busca -->
+          <div class="barra-pesquisa">
+            <span class="icone-busca" aria-hidden="true"><i class="ri-search-line"></i></span>
+            <input id="busca-alongamento" type="search" placeholder="Buscar músculo ou exercício..."
+              aria-label="Buscar alongamento por nome ou músculo" oninput="filtrarCatalogo()">
+          </div>
+
+          <!-- 9) Dropdown Bootstrap: Filtro por Tipo -->
+          <div class="dropdown">
+            <button class="btn btn-sm dropdown-toggle btn-filtro-drop" type="button" id="dropdownTipoBtn"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Tipo: Todos
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end menu-dropdown-fitmap" aria-labelledby="dropdownTipoBtn">
+              <li><button class="dropdown-item filtro-tipo-item active" type="button" data-tipo="todos">Todos os tipos</button></li>
+              <li><button class="dropdown-item filtro-tipo-item" type="button" data-tipo="Estático">Estático</button></li>
+              <li><button class="dropdown-item filtro-tipo-item" type="button" data-tipo="Dinâmico">Dinâmico</button></li>
+            </ul>
+          </div>
+
+          <!-- 9) Dropdown Bootstrap: Filtro por Nível -->
+          <div class="dropdown">
+            <button class="btn btn-sm dropdown-toggle btn-filtro-drop" type="button" id="dropdownNivelBtn"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Nível: Todos
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end menu-dropdown-fitmap" aria-labelledby="dropdownNivelBtn">
+              <li><button class="dropdown-item filtro-nivel-item active" type="button" data-nivel="todos">Todos os níveis</button></li>
+              <li><button class="dropdown-item filtro-nivel-item" type="button" data-nivel="Iniciante">Iniciante</button></li>
+              <li><button class="dropdown-item filtro-nivel-item" type="button" data-nivel="Intermediário">Intermediário</button></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Botões de filtro por região -->
+      <div id="filtros" role="tablist" aria-label="Filtrar por região do corpo">
+        <button class="ativo" type="button" onclick="escolherCategoria(this, 'todos')">Tudo</button>
+        <button type="button" onclick="escolherCategoria(this, 'pescoco-ombros')"><i class="ri-user-smile-line"></i>
+          Pescoço &amp; Ombros</button>
+        <button type="button" onclick="escolherCategoria(this, 'coluna')"><i class="ri-align-vertically"></i> Coluna
+          &amp; Lombar</button>
+        <button type="button" onclick="escolherCategoria(this, 'pernas')"><i class="ri-walk-line"></i> Quadril &amp;
+          Pernas</button>
+        <button type="button" onclick="escolherCategoria(this, 'bracos')"><i class="fa-solid fa-hand"></i> Braços &amp;
+          Punhos</button>
+        <button type="button" onclick="escolherCategoria(this, 'fav')" data-bs-toggle="tooltip"
+          data-bs-title="Exibir apenas seus favoritos"><i class="ri-heart-fill"></i> Favoritos</button>
+      </div>
+
+      <p id="aviso" aria-live="polite"></p>
+
+      <!-- Grade Bootstrap (row g-3) preenchida via JS com Cards -->
+      <div id="lista-alongamentos" class="row g-3 mt-1"></div>
+    </section>
+
+    <!-- 5) CARDS BOOTSTRAP: GUIA DE SEGURANÇA -->
+    <section id="guia-seguranca" class="secao" aria-labelledby="titulo-seguranca">
+      <div class="secao-cabecalho">
+        <div>
+          <h2 id="titulo-seguranca">Princípios de um Alongamento Seguro</h2>
+          <p class="secao-subtitulo">Pequenos ajustes técnicos que multiplicam seus ganhos de flexibilidade.</p>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <article class="card h-100 cartao-dica">
+            <div class="card-body">
+              <div class="dica-icone"><i class="ri-windy-line"></i></div>
+              <h3 class="card-title">Nunca prenda a respiração</h3>
+              <p class="card-text">A expiração profunda envia um sinal ao sistema nervoso para relaxar as fibras
+                musculares. Evite apneia durante a postura.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <article class="card h-100 cartao-dica">
+            <div class="card-body">
+              <div class="dica-icone"><i class="ri-shield-check-line"></i></div>
+              <h3 class="card-title">Tensão leve, nunca dor aguda</h3>
+              <p class="card-text">O ponto ideal é sentir um estiramento confortável (nota 5 a 6 de 10). Dor pontual nas
+                articulações ou formigamento indicam que é hora de recuar.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-md-4">
+          <article class="card h-100 cartao-dica">
+            <div class="card-body">
+              <div class="dica-icone"><i class="ri-contrast-2-line"></i></div>
+              <h3 class="card-title">Dinâmico antes, estático depois</h3>
+              <p class="card-text">Prefira movimentos controlados e fluidos antes de treinar força. Guarde as posições
+                estáticas de 30s a 60s para o pós-treino ou relaxamento.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 6) MODAL BOOTSTRAP 1: DETALHES DO ALONGAMENTO -->
+  <div class="modal fade" id="modalDetalhe" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content modal-fitmap">
+        <div class="modal-header">
+          <div>
+            <span id="modal-categoria" class="badge-azul mb-1">Categoria</span>
+            <h3 class="modal-title h5 mt-1" id="modal-titulo">Nome do Alongamento</h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar detalhes"></button>
+        </div>
+        <div class="modal-body">
+          <p id="modal-resumo" class="modal-resumo"></p>
+
+          <div class="row g-2 mb-3">
+            <div class="col-12 col-sm-4">
+              <div class="meta-caixa h-100">
+                <small>Duração sugerida</small>
+                <strong id="modal-duracao">30s</strong>
+              </div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <div class="meta-caixa h-100">
+                <small>Tipo</small>
+                <strong id="modal-tipo">Estático</strong>
+              </div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <div class="meta-caixa h-100">
+                <small>Nível</small>
+                <strong id="modal-nivel">Iniciante</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-bloco">
+            <h4><i class="ri-list-ordered"></i> Passo a passo</h4>
+            <ol id="modal-passos"></ol>
+          </div>
+
+          <div class="modal-bloco alerta-dica">
+            <h4><i class="ri-error-warning-line"></i> Atenção à postura</h4>
+            <p id="modal-cuidado"></p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="modal-btn-timer" class="btn botao-primario">
+            <i class="ri-timer-line"></i> Praticar no Cronômetro
+          </button>
+          <button type="button" class="btn botao-secundario" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6) MODAL BOOTSTRAP 2: MONTAR SÉRIE PERSONALIZADA -->
+  <div class="modal fade" id="modalSerie" tabindex="-1" aria-labelledby="modalSerieTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content modal-fitmap">
+        <form id="formSeriePersonalizada">
+          <div class="modal-header">
+            <h3 class="modal-title h5" id="modalSerieTitulo">Montar Série de Alongamentos</h3>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="serie-nome" class="form-label">Nome da sessão</label>
+              <input type="text" class="form-control campo-fitmap" id="serie-nome"
+                placeholder="Ex: Mobilidade Matinal" required>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <label for="serie-regiao" class="form-label">Foco principal</label>
+                <select class="form-select campo-fitmap" id="serie-regiao">
+                  <option value="todos">Corpo Todo</option>
+                  <option value="pescoco-ombros">Pescoço &amp; Ombros</option>
+                  <option value="coluna">Coluna &amp; Lombar</option>
+                  <option value="pernas">Quadril &amp; Pernas</option>
+                  <option value="bracos">Braços &amp; Punhos</option>
+                </select>
+              </div>
+              <div class="col-6">
+                <label for="serie-segundos" class="form-label">Tempo por exercício</label>
+                <select class="form-select campo-fitmap" id="serie-segundos">
+                  <option value="20">20 segundos</option>
+                  <option value="30" selected>30 segundos</option>
+                  <option value="45">45 segundos</option>
+                  <option value="60">60 segundos</option>
+                </select>
+              </div>
+            </div>
+            <div class="mb-0">
+              <label for="serie-tipo" class="form-label">Estilo dos movimentos</label>
+              <select class="form-select campo-fitmap" id="serie-tipo">
+                <option value="todos">Misto (Dinâmico + Estático)</option>
+                <option value="Dinâmico">Somente Dinâmico (Pré-treino)</option>
+                <option value="Estático">Somente Estático (Pós-treino / Alívio)</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn botao-secundario" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn botao-primario">
+              <i class="ri-play-fill"></i> Carregar no Cronômetro
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner de propaganda flutuante padronizado (Max Titanium) -->
+  <iframe id="iframe-propaganda" class="iframe-propaganda-padrao" src="../propaganda/Propaganda_JQuery.html"
+    title="Propaganda Max Titanium"></iframe>
+
+  <!-- Rodapé -->
+  <footer>
+    <p>© 2026 FitStretch · Projeto CW1</p>
+
+    <nav aria-label="Navegação do rodapé">
+      <a href="../guia-fitness/index.html">Receitas</a>
+      <a href="../cronofit/index.html">Agenda</a>
+      <a href="../fitmap-site/index.html">Mapa</a>
+      <a href="../site_caua/index.html">Treinos</a>
+      <a href="../calistenia/index.html">Calistenia</a>
+      <a href="index.html" aria-current="page">Alongamentos</a>
+      <a id="link-conta" class="link-autenticacao" href="../login.html" onclick="gerenciarConta(event)">Entrar</a>
+    </nav>
+
+    <p class="creditos">Eduardo Araujo Amaro · 2º P</p>
+  </footer>
+
+  <!-- Bootstrap 5 local + Menu Unificado + Lógica da página -->
+  <script src="../bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="../menu/drawer.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
