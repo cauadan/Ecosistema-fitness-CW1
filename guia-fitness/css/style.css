@@ -1593,48 +1593,46 @@ div.botao-favorito.favoritado {
 }
 
 .rodape-principal {
-    background-color: var(--color-secondary-dark);
-    color: var(--color-dominant-light);
-    padding: 2rem;
-    border-top: 1px solid var(--border-subtle-dark);
-}
-
-.rodape-conteudo {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 1.25rem;
+    gap: 8px 16px;
+    padding: 12px 18px;
+    border-top: 1px solid #2E3A4A;
+    background: #0B1220;
+    color: #A8B4C8;
+    font-size: 13px;
 }
 
-.rodape-conteudo h5 {
-    color: var(--color-dominant-light);
-    margin-bottom: 0.2rem;
-}
-
-.rodape-conteudo p {
-    color: var(--color-secondary-neutral);
-    font-size: 0.84rem;
-    margin-bottom: 0;
+.rodape-principal p {
+    color: #A8B4C8;
+    font-size: 13px;
+    margin: 0;
 }
 
 .rodape-lista-links {
     display: flex;
-    align-items: center;
-    gap: 1.25rem;
     flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
 }
 
 .rodape-lista-links a,
 .rodape-lista-links a:visited {
-    color: var(--color-secondary-neutral) !important;
-    font-size: 0.86rem;
+    padding: 4px 10px;
+    border-radius: 99px;
+    color: #A8B4C8 !important;
+    font-size: 13px;
+    font-weight: 500;
     text-decoration: none !important;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .rodape-lista-links a:hover {
-    color: var(--color-dominant-light) !important;
+    color: #F3F6FB !important;
+    background-color: rgba(0, 118, 255, 0.16);
 }
 
 .rodape-lista-links a[aria-current],
